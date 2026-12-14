@@ -40,5 +40,11 @@ export const stores = [...retailStores, ...diningStores]
 // Add confirmed mall experiences here once details are approved.
 export const experiences = []
 
-// Add actual, approved promotions here.
+// Add confirmed, management-approved offers here:
+// { id, title, store, detail, validUntil }
 export const demoOffers = []
+export const confirmedOffers = demoOffers
+
+// Add confirmed, management-approved events here:
+// { id, title, date, location, detail }
+export const confirmedEvents = []

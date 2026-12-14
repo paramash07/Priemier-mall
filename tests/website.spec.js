@@ -389,3 +389,39 @@ test('Mall Services – hero, 6 service cards, cinema booking, quick discovery a
   expect.soft(layout, 'No horizontal overflow, clipping, or overlap on Mall Services').toEqual([])
   expect.soft(accessibility, 'Mall Services meets basic accessibility checks').toEqual([])
 })
+
+test('Offers – hero, empty offers & events states, discovery links, SEO and responsive audit', async ({ page, audit }, testInfo) => {
+  const main = await openPage(page, '/offers', 'Offers & Events')
+  await page.evaluate(() => document.fonts.ready.then(() => true))
+
+  await expect(page).toHaveTitle('Offers & Events | Kumbakonam Premier Mall')
+  await expect(main.getByRole('heading', { name: 'Latest Offers' })).toBeVisible()
+  await expect(main.getByRole('heading', { name: 'Something exciting is coming!' })).toBeVisible()
+  await expect(main.getByText("We're preparing our latest offers. Check back soon for updates from our stores.")).toBeVisible()
+  await expect(main.getByRole('heading', { name: "What's Happening" })).toBeVisible()
+  await expect(main.getByText('Stay tuned for upcoming events and experiences at Kumbakonam Premier Mall.')).toBeVisible()
+
+  const discover = main.getByRole('navigation', { name: 'Explore mall sections' })
+  for (const [label, path] of [
+    ['Stores', '/stores'],
+    ['Dining', '/dining'],
+    ['Experiences', '/experiences'],
+    ['Mall Services', '/mall-services']
+  ]) {
+    await expect(discover.getByRole('link', { name: new RegExp(`^${label}`) })).toHaveAttribute('href', path)
+  }
+
+  const broken = await auditImages(page, audit)
+  const layout = await auditLayout(page, audit, 'src/pages/Offers.jsx:1')
+  const accessibility = await auditAccessibility(page, audit, 'src/pages/Offers.jsx:1')
+
+  const device = { 'desktop-1440': 'desktop', 'mobile-390': 'mobile' }[testInfo.project.name]
+  if (device) {
+    const path = join(testInfo.config.metadata.qaOutput, 'screenshots', `offers-${device}.png`)
+    await page.screenshot({ path, fullPage: true, animations: 'disabled' })
+  }
+
+  expect.soft(broken, 'All Offers images decode').toEqual([])
+  expect.soft(layout, 'No horizontal overflow, clipping, or overlap on Offers').toEqual([])
+  expect.soft(accessibility, 'Offers meets basic accessibility checks').toEqual([])
+})

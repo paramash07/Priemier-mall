@@ -9,6 +9,7 @@ import Home from './pages/Home'
 import Directory from './pages/Directory'
 import Entertainment from './pages/Entertainment'
 import MallServices from './pages/MallServices'
+import Offers from './pages/Offers'
 import VisitorGuide from './pages/VisitorGuide'
 import InfoPage from './pages/InfoPage'
 
@@ -43,7 +44,7 @@ const routeMeta = {
   },
   '/offers': {
     title: 'Offers & Events | Kumbakonam Premier Mall',
-    description: 'Check for confirmed offers, seasonal promotions and events at Kumbakonam Premier Mall.'
+    description: 'Discover upcoming shopping offers, special promotions and exciting happenings at Kumbakonam Premier Mall.'
   },
   '/about': {
     title: 'About | Kumbakonam Premier Mall',
@@ -95,7 +96,7 @@ export default function App() {
         <Route path="/dining" element={<Directory key="dining" diningOnly />} />
         <Route path="/experiences" element={<Entertainment />} />
         <Route path="/mall-services" element={<MallServices />} />
-        <Route path="/offers" element={<InfoPage type="offers" />} />
+        <Route path="/offers" element={<Offers />} />
         <Route path="/visitor-guide" element={<VisitorGuide />} />
         <Route path="/mall-map" element={<InfoPage type="mall-map" />} />
         <Route path="/about" element={<InfoPage type="about" />} />
