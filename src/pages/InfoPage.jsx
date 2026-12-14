@@ -69,8 +69,8 @@ const content = {
     title: 'Get in touch.',
     text: 'Reach the Kumbakonam Premier Mall team for general or leasing enquiries, or view the Visitor Guide for directions and hours.',
     cards: [
-      [mall.inquiries.general.title, `${mall.inquiries.general.phone} · ${mall.inquiries.general.email}`, 'phone'],
-      [mall.inquiries.leasing.title, `${mall.inquiries.leasing.phone} · ${mall.inquiries.leasing.email}`, 'business'],
+      [mall.inquiries.general.title, mall.inquiries.general, 'phone'],
+      [mall.inquiries.leasing.title, mall.inquiries.leasing, 'business'],
       ['Opening hours', `${mall.tentativeHours.timing} — ${mall.tentativeHours.disclaimer}`, 'hours']
     ]
   }
@@ -114,7 +114,15 @@ export default function InfoPage({ type }) {
                     {marker.length < 3 ? marker : <Icon />}
                   </div>
                   <h3>{title}</h3>
-                  <p>{text}</p>
+                  {typeof text === 'object' && text !== null ? (
+                    <p>
+                      <a href={text.phoneHref}>{text.phone}</a>
+                      {' · '}
+                      <a href={text.emailHref}>{text.email}</a>
+                    </p>
+                  ) : (
+                    <p>{text}</p>
+                  )}
                 </article>
               )
             })}

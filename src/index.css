@@ -1198,21 +1198,36 @@ img {
 ========================================= */
 
 .page-hero {
-  padding-block: clamp(32px, 4vw, 57px);
+  padding-block: clamp(28px, 3.5vw, 46px);
   background: var(--paper);
   border-bottom: 1px solid var(--line);
   color: var(--navy);
 }
 
+.page-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-hero .eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
 .page-hero h1 {
-  max-width: 24ch;
-  font: 400 clamp(37px, 5.1vw, 64px)/1.02 var(--display-font);
-  letter-spacing: -.048em;
-  margin: 10px 0 11px;
+  max-width: 22ch;
+  font: 400 clamp(30px, 3.3vw, 44px)/1.08 var(--display-font);
+  letter-spacing: -.038em;
+  margin: 8px 0 10px;
 }
 
 .page-hero p {
-  max-width: 640px;
+  max-width: 600px;
+  margin: 0;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.6;
@@ -1360,7 +1375,7 @@ img {
 }
 
 .directory-search input::placeholder {
-  color: #66738a;
+  color: var(--muted);
 }
 
 .directory-search input::-webkit-search-cancel-button {
@@ -1384,7 +1399,7 @@ img {
 }
 
 .result-count {
-  color: #596780;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 600;
   margin: 12px 0 9px;
@@ -1427,7 +1442,7 @@ img {
 
 .directory-page .store-card {
   border-color: var(--line);
-  box-shadow: 0 2px 8px #101d3208;
+  box-shadow: 0 2px 8px #231a160a;
 }
 
 .directory-page .store-art {
@@ -1500,7 +1515,15 @@ img {
 .info-card {
   border: 1px solid var(--line);
   border-radius: 13px;
-  padding: 17px;
+  padding: 18px;
+  background: #fff;
+  box-shadow: 0 2px 10px #231a160a;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.info-card:hover {
+  border-color: #d6c8ad;
+  box-shadow: 0 8px 20px #231a1610;
 }
 
 .info-icon {
@@ -1554,13 +1577,24 @@ img {
   line-height: 1.7;
 }
 
+.info-card p a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.info-card p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .map-placeholder {
   margin-top: 15px;
-  padding: 23px 16px;
+  padding: 26px 18px;
 }
 
 .map-placeholder svg {
   color: var(--accent);
+  margin: 0 auto 10px;
 }
 
 .map-placeholder h3 {
