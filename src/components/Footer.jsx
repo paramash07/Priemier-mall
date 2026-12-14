@@ -23,6 +23,7 @@ export default function Footer() {
         {/* Mall branding */}
         <div className="footer-brand">
           <Link to="/" className="footer-brand-name">
+            <img src={mall.logo} alt="" width="48" height="48" loading="lazy" />
             <b>Premier Mall</b>
             <small>Kumbakonam</small>
           </Link>

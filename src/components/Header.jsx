@@ -83,6 +83,12 @@ export default function Header() {
             </NavLink>
           ))}
 
+          <div className="mobile-visitor-links">
+            <NavLink to="/mall-map" onClick={closeMenu}>Mall map</NavLink>
+            <NavLink to="/mall-services" onClick={closeMenu}>Services</NavLink>
+            <NavLink to="/about" onClick={closeMenu}>About</NavLink>
+          </div>
+
           <NavLink
             to="/visitor-guide"
             className="nav-cta"

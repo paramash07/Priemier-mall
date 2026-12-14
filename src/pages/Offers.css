@@ -7,7 +7,7 @@
 ========================================= */
 
 .offers-hero {
-  background: var(--navy);
+  background: var(--navy-soft);
   color: #fff;
   padding-block: var(--hero-space);
 }
@@ -24,8 +24,7 @@
 }
 
 .offers-hero h1 {
-  font: 400 clamp(36px, 4.6vw, 56px)/1.04 var(--display-font);
-  letter-spacing: -.042em;
+  font: 400 var(--display-large)/.9 var(--display-font);
   margin: 8px 0 10px;
 }
 
@@ -62,11 +61,10 @@
 }
 
 .offers-hero-panel {
-  background: var(--navy-soft);
-  border: 1px solid #ffffff22;
-  border-left: 3px solid var(--gold);
-  border-radius: var(--radius);
-  padding: var(--card-space);
+  background: var(--paper);
+  border-top: 2px solid var(--gold);
+  padding: clamp(20px, 3.5vw, 44px);
+  color: var(--ink);
 }
 
 .offers-panel-header {
@@ -74,38 +72,23 @@
   align-items: center;
   gap: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #ffffff1c;
+  border-bottom: 1px solid var(--line);
 }
 
-.offers-panel-header img {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
-  object-fit: contain;
-  background: #fff;
-  padding: 2px;
+.offers-panel-header svg {
   flex-shrink: 0;
-}
-
-.offers-panel-header span {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--accent);
 }
 
 .offers-panel-header b {
   display: block;
   margin-top: 2px;
-  font: 700 15px/1.25 Manrope, sans-serif;
-  color: #fff;
+  font: 400 clamp(28px, 3.4vw, 49px)/.95 var(--display-font);
 }
 
 .offers-panel-note {
   margin: 12px 0 0;
-  color: #ded6ca;
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -114,21 +97,28 @@
    EMPTY STATES & OFFER / EVENT CARDS
 ========================================= */
 
+.offers-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hero-gap);
+}
+
+.offers-edition {
+  border-top: 1px solid var(--gold);
+  padding-top: 16px;
+}
+
 .offers-empty-card {
-  display: flex;
-  align-items: center;
-  gap: 12px 18px;
-  padding: var(--card-space);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px 16px;
+  padding: clamp(16px, 2.7vw, 32px);
   background: var(--paper);
-  box-shadow: var(--offers-shadow);
 }
 
 .offers-empty-events {
-  background: #fff;
-  border-left-color: var(--gold);
+  background: #efe3cf;
 }
 
 .offers-empty-icon {
@@ -149,7 +139,7 @@
 
 .offers-empty-copy h3 {
   margin: 0 0 6px;
-  font: 800 19px/1.25 Manrope, sans-serif;
+  font: 400 clamp(29px, 3.5vw, 44px)/.95 var(--display-font);
   color: var(--navy);
 }
 
@@ -163,12 +153,13 @@
 
 .offers-empty-card .btn,
 .offers-empty-card .text-link {
-  flex-shrink: 0;
+  grid-column: 2;
+  justify-self: start;
 }
 
 .offers-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--grid-gap);
 }
 
@@ -249,6 +240,10 @@
   gap: var(--grid-gap);
 }
 
+.offers-discover {
+  border-top: 1px solid var(--line);
+}
+
 .offers-discover-card {
   display: flex;
   flex-direction: column;
@@ -295,35 +290,23 @@
 ========================================= */
 
 @media (max-width: 960px) {
-  .offers-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .offers-discover-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 730px) {
-  .offers-hero-grid {
+  .offers-hero-grid,
+  .offers-board {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 650px) {
   .offers-empty-card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
     gap: 10px 12px;
   }
 
-  .offers-empty-card > a {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .offers-grid,
   .offers-discover-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;

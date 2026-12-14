@@ -1,6 +1,6 @@
 
 import { useRef, useState } from 'react'
-import { Search, X } from 'lucide-react'
+import { ArrowDown, Search, X } from 'lucide-react'
 
 import { categories, diningStores, retailStores } from '../data/mallData'
 import StoreCard from '../components/StoreCard'
@@ -35,7 +35,7 @@ export default function Directory({ diningOnly = false }) {
   }
 
   return (
-    <main className="page-main directory-page">
+    <main className={`page-main directory-page${diningOnly ? ' dining-directory' : ''}`}>
 
       <section className="page-hero compact directory-hero">
         <div className="container directory-hero-grid">
@@ -58,9 +58,14 @@ export default function Directory({ diningOnly = false }) {
               }
             </p>
 
-            <span className="directory-hero-count">
-              {tenants.length} {diningOnly ? 'Dining Destinations' : 'Confirmed Stores'}
-            </span>
+            <div className="directory-hero-actions">
+              <a className={`btn ${diningOnly ? 'btn-white' : 'btn-primary'}`} href="#directory-heading">
+                {diningOnly ? 'Find dining' : 'Find a store'} <ArrowDown size={16} aria-hidden="true" />
+              </a>
+              <span className="directory-hero-count">
+                {tenants.length} {diningOnly ? 'dining listings' : 'confirmed stores'}
+              </span>
+            </div>
           </div>
 
           <figure className="directory-hero-visual">
@@ -79,7 +84,7 @@ export default function Directory({ diningOnly = false }) {
       </section>
 
       <section className="section container directory-content" aria-labelledby="directory-heading">
-        <h2 id="directory-heading">{diningOnly ? 'Explore dining' : 'Explore stores'}</h2>
+        <h2 id="directory-heading" tabIndex={-1}>{diningOnly ? 'Explore dining' : 'Explore stores'}</h2>
 
         <div className="directory-tools">
           <div className="search-box directory-search" role="search" aria-label={diningOnly ? 'Dining directory' : 'Store directory'}>

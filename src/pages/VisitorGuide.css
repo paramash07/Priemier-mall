@@ -7,8 +7,8 @@
 ========================================= */
 
 .vg-hero {
-  background: var(--navy);
-  color: #fff;
+  background: var(--paper);
+  color: var(--navy);
   padding-block: var(--hero-space);
 }
 
@@ -20,18 +20,17 @@
 }
 
 .vg-eyebrow {
-  color: var(--gold-light);
+  color: var(--accent);
 }
 
 .vg-hero h1 {
-  font: 400 clamp(40px, 5.2vw, 68px)/1.02 var(--display-font);
-  letter-spacing: -.045em;
+  font: 400 var(--display-large)/.9 var(--display-font);
   margin: 8px 0 10px;
 }
 
 .vg-hero-lead {
   max-width: 520px;
-  color: #e4e8f1;
+  color: var(--muted);
   font-size: clamp(15px, 1.4vw, 17px);
   line-height: 1.65;
   margin: 0;
@@ -45,27 +44,20 @@
 }
 
 .vg-btn-gold {
-  background: var(--gold-light);
-  color: var(--navy);
+  background: var(--navy);
+  color: var(--paper);
 }
 
 .vg-btn-gold:hover {
-  background: #f8e4b5;
-}
-
-.vg-hero-actions .btn-glass:hover {
-  background: #ffffff24;
-}
-
-.vg-hero-actions a:focus-visible {
-  outline-color: var(--gold-light);
+  background: var(--navy-soft);
 }
 
 .vg-glance-card {
-  background: var(--navy-soft);
-  border: 1px solid #ffffff22;
+  background: var(--navy);
+  color: var(--paper);
+  border-top: 2px solid var(--gold);
   border-radius: var(--radius);
-  padding: var(--card-space);
+  padding: clamp(22px, 4vw, 50px);
 }
 
 .vg-glance-header {
@@ -76,23 +68,8 @@
   border-bottom: 1px solid #ffffff1c;
 }
 
-.vg-glance-header img {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
-  object-fit: contain;
-  background: #fff;
-  padding: 2px;
-  flex-shrink: 0;
-}
-
-.vg-glance-header b {
-  display: block;
-  font: 700 15px/1.25 Manrope, sans-serif;
-  color: #fff;
-}
-
-.vg-glance-header small {
+.vg-glance-header .eyebrow,
+.vg-glance-list small {
   display: block;
   margin-top: 3px;
   font-size: 12px;
@@ -113,7 +90,11 @@
   gap: 10px;
   font-size: 13px;
   line-height: 1.5;
-  color: #dce3f0;
+  color: var(--paper);
+}
+
+.vg-glance-list address {
+  font: 400 clamp(23px, 2.7vw, 37px)/1.12 var(--display-font);
 }
 
 .vg-glance-list svg {
@@ -136,7 +117,7 @@
 .vg-card {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--card-space);
@@ -155,6 +136,12 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 10px;
+}
+
+.vg-hours-card,
+.vg-parking-card {
+  background: var(--paper);
+  border-top: 2px solid var(--gold);
 }
 
 .vg-icon-badge {

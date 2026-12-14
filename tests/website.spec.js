@@ -144,7 +144,9 @@ test('Home – hero, discovery cards, directory previews and search point to the
   await expect(main.getByRole('heading', { name: 'Meet your new favourites.' })).toBeVisible()
   await expect(main.getByRole('heading', { name: 'Make a day of it.' })).toBeVisible()
   await expect(main.locator('.store-card h3')).toHaveText(retail.slice(0, 4).map(([name]) => name))
-  await expect(main.locator('.experience-card')).toHaveCount(3)
+  await expect(main.locator('.experience-card')).toHaveCount(4)
+  await expect(main.getByRole('link', { name: /view planned concepts/i })).toHaveAttribute('href', '/experiences#family')
+  await expect(main.getByRole('link', { name: 'Book movie tickets' })).toHaveAttribute('href', 'https://www.district.in/movies/vetri-e-square-kumbakonam-CD1102612')
   const quick = main.locator('.quick-strip')
   for (const [label, path] of [['Shop', '/stores'], ['Dine', '/dining'], ['Experience', '/experiences']]) {
     await expect(quick.getByRole('link', { name: new RegExp(`^${label}`) })).toHaveAttribute('href', path)
@@ -158,9 +160,10 @@ test('Home – hero, discovery cards, directory previews and search point to the
 
   const search = main.getByRole('searchbox', { name: 'Search mall directory' })
   await search.fill('Subway')
-  await expect(main.locator('.search-results').getByRole('link', { name: /Subway/ })).toHaveAttribute('href', '/dining')
+  await expect(main.locator('.search-results').getByRole('link', { name: /Subway/ })).toHaveAttribute('href', '/dining#store-subway')
   await search.fill('Adidas')
-  await expect(main.locator('.search-results').getByRole('link', { name: /Adidas/ })).toHaveAttribute('href', '/stores')
+  const adidas = main.locator('.search-results').getByRole('link', { name: /Adidas/ })
+  await expect(adidas).toHaveAttribute('href', '/stores#store-adidas')
   await main.getByRole('button', { name: 'Clear search' }).click()
   await expect(search).toBeEmpty()
   await expect(search).toBeFocused()
@@ -175,11 +178,16 @@ test('Home – hero, discovery cards, directory previews and search point to the
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
   const revealWrappers = await main.locator('.motion-reveal').all()
-  expect(revealWrappers).toHaveLength(4)
+  expect(revealWrappers).toHaveLength(5)
   for (const wrapper of revealWrappers) {
     await expect(wrapper).toHaveCSS('opacity', '1')
     await expect(wrapper).toHaveCSS('transform', 'none')
   }
+
+  await search.fill('Adidas')
+  await adidas.press('Enter')
+  await expect(page).toHaveURL(/\/stores#store-adidas$/)
+  await expect(page.locator('#store-adidas')).toBeFocused()
 })
 
 test('Stores – all nine listings have the expected category, floor, and local logo', async ({ page }) => {
@@ -324,6 +332,9 @@ test('Navigation – desktop or mobile menu, header/footer routes, back and forw
   const navigation = await openMenu(page, true)
   const closeMenu = page.getByRole('button', { name: 'Close menu' })
   if (await closeMenu.isVisible()) {
+    await expect(navigation.getByRole('link', { name: 'Mall map', exact: true })).toHaveAttribute('href', '/mall-map')
+    await expect(navigation.getByRole('link', { name: 'Services', exact: true })).toHaveAttribute('href', '/mall-services')
+    await expect(navigation.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/about')
     await page.keyboard.press('Tab')
     await expect(navigation.getByRole('link', { name: 'Home', exact: true })).toBeFocused()
     await page.keyboard.press('Escape')

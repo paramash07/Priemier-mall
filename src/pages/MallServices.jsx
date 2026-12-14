@@ -79,7 +79,7 @@ export default function MallServices() {
             const Icon = service.icon
 
             return (
-              <article className="ms-card" key={service.id}>
+              <article className={`ms-card ms-card-${service.tone}`} key={service.id}>
                 <div className="ms-card-top">
                   <span className="ms-icon-badge" aria-hidden="true">
                     <Icon size={20} />
@@ -96,7 +96,7 @@ export default function MallServices() {
                   <div className="ms-card-actions">
                     {cinemaBooking ? (
                       <a
-                        className="btn btn-primary ms-booking-btn"
+                        className="btn btn-white ms-booking-btn"
                         href={cinemaBooking.url}
                         target="_blank"
                         rel="noopener noreferrer"

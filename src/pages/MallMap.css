@@ -24,8 +24,7 @@
 }
 
 .mm-hero h1 {
-  font: 400 clamp(36px, 4.6vw, 56px)/1.04 var(--display-font);
-  letter-spacing: -.042em;
+  font: 400 var(--display-large)/.9 var(--display-font);
   margin: 8px 0 10px;
 }
 
@@ -62,32 +61,15 @@
 }
 
 .mm-hero-panel {
-  background: var(--navy-soft);
-  border: 1px solid #ffffff22;
-  border-left: 3px solid var(--gold);
-  border-radius: var(--radius);
-  padding: var(--card-space);
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  border-inline-start: 1px solid var(--gold);
+  padding: 12px clamp(20px, 4vw, 58px);
+  color: var(--gold-light);
 }
 
-.mm-panel-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #ffffff1c;
-}
-
-.mm-panel-header img {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
-  object-fit: contain;
-  background: #fff;
-  padding: 2px;
-  flex-shrink: 0;
-}
-
-.mm-panel-header span {
+.mm-hero-panel span {
   display: block;
   font-size: 11px;
   font-weight: 700;
@@ -96,11 +78,10 @@
   color: var(--gold-light);
 }
 
-.mm-panel-header b {
+.mm-hero-panel strong {
   display: block;
-  margin-top: 2px;
-  font: 700 15px/1.25 Manrope, sans-serif;
-  color: #fff;
+  font: 400 clamp(56px, 7vw, 100px)/.9 var(--display-font);
+  color: var(--paper);
 }
 
 .mm-panel-note {
@@ -169,6 +150,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
+  background: var(--paper);
+  padding: var(--card-space);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .mm-search {
@@ -217,8 +202,7 @@
   padding: 12px var(--card-space);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--mm-shadow);
+  background: var(--surface);
   transition: border-color .2s ease, box-shadow .2s ease;
 }
 
@@ -244,7 +228,7 @@
   align-self: center;
   width: 44px;
   height: 44px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   display: grid;
   place-items: center;
   background: var(--paper);
@@ -260,7 +244,7 @@
 .mm-finder-card h3 {
   grid-area: name;
   margin: 0;
-  font: 800 16px/1.3 Manrope, sans-serif;
+  font: 400 clamp(22px, 2.3vw, 32px)/1 var(--display-font);
   color: var(--navy);
 }
 
@@ -380,6 +364,22 @@
 }
 
 @media (max-width: 650px) {
+  .mm-hero-panel {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    padding-block: 8px;
+  }
+
+  .mm-hero-panel > svg {
+    display: none;
+  }
+
+  .mm-panel-note {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
   .mm-finder-tools {
     align-items: flex-start;
   }

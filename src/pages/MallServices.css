@@ -24,8 +24,7 @@
 }
 
 .ms-hero h1 {
-  font: 400 clamp(36px, 4.6vw, 58px)/1.04 var(--display-font);
-  letter-spacing: -.042em;
+  font: 400 var(--display-large)/.9 var(--display-font);
   margin: 8px 0 10px;
 }
 
@@ -66,7 +65,7 @@
   margin: 0;
   border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid #ffffff20;
+  border-bottom: 2px solid var(--gold);
   aspect-ratio: 16 / 10;
   background: var(--navy-soft);
 }
@@ -104,8 +103,8 @@
   padding: var(--card-space);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--ms-shadow);
+  background: var(--surface);
+  border-top: 2px solid var(--gold);
   transition: border-color .2s ease, box-shadow .2s ease;
 }
 
@@ -166,7 +165,7 @@
 
 .ms-card h3 {
   margin: 0 0 8px;
-  font: 800 18px/1.25 Manrope, sans-serif;
+  font: 400 31px/1 var(--display-font);
   color: var(--navy);
 }
 
@@ -175,6 +174,27 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
+}
+
+.ms-card-pending {
+  border-top-color: var(--accent);
+}
+
+.ms-card-feature {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.ms-card-feature :is(h3, p) {
+  color: inherit;
+}
+
+.ms-card-feature .text-link {
+  color: var(--gold-light);
+}
+
+.ms-card-feature a:focus-visible {
+  outline-color: var(--gold-light);
 }
 
 .ms-card-actions {

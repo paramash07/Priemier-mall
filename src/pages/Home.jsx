@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight,
   ArrowRight,
+  Clapperboard,
   Search,
   ShoppingBag,
   Utensils,
@@ -16,11 +17,12 @@ import {
   Store
 } from 'lucide-react'
 
-import { foodCategory, retailStores, stores } from '../data/mallData'
+import { diningStores, foodCategory, pendingFloor, retailStores, stores } from '../data/mallData'
 import { mallServices } from '../data/servicesData'
-import { mall } from '../config/mall'
+import { getCinemaBooking, mall } from '../config/mall'
 import SectionHeading from '../components/SectionHeading'
 import StoreCard from '../components/StoreCard'
+import './Home.css'
 
 const fade = {
   hidden: { opacity: 0, y: 24 },
@@ -37,33 +39,35 @@ const fade = {
 const experienceCards = [
   {
     key: 'shopping',
-    category: 'SHOPPING',
-    title: <>Find your<br />next favourite.</>,
+    title: 'Shopping',
     link: 'Explore stores',
     path: '/stores',
-    image:
-      'https://images.unsplash.com/photo-1441986300917-64674bd600d8',
+    image: '/assets/directory/stores-hero.webp',
     alt: 'Modern fashion retail shopping interior'
   },
   {
     key: 'dining',
-    category: 'DINING',
-    title: <>Good food.<br />Great company.</>,
+    title: 'Dining',
     link: 'Explore dining',
     path: '/dining',
-    image:
-      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5',
+    image: '/assets/directory/dining-hero.webp',
     alt: 'Contemporary restaurant interior'
   },
   {
     key: 'entertainment',
-    category: 'ENTERTAINMENT',
-    title: <>Let the fun<br />begin.</>,
-    link: 'See experiences',
-    path: '/experiences',
-    image:
-      'https://images.unsplash.com/photo-1511512578047-dfb367046420',
-    alt: 'Gaming entertainment setup'
+    title: 'Cinema',
+    link: 'Explore entertainment',
+    path: '/experiences#cinema',
+    image: '/assets/entertainment/hero.webp',
+    alt: 'Red seats in a cinema auditorium'
+  },
+  {
+    key: 'experiences',
+    title: 'Family experiences',
+    link: 'View planned concepts',
+    path: '/experiences#family',
+    image: '/assets/entertainment/family.webp',
+    alt: 'Family spending time together at an arcade'
   }
 ]
 
@@ -86,7 +90,8 @@ function MallSearch() {
         [
           store.name,
           store.category,
-          store.description
+          store.description,
+          store.floor
         ].some(value =>
           String(value || '').toLowerCase().includes(search)
         )
@@ -111,7 +116,7 @@ function MallSearch() {
               clearSearch()
             }
           }}
-          placeholder="Search stores, categories and more..."
+          placeholder="Search brands, categories or floors"
           aria-label="Search mall directory"
         />
 
@@ -132,13 +137,13 @@ function MallSearch() {
             matches.map(store => (
               <Link
                 key={store.id}
-                to={store.category === foodCategory ? '/dining' : '/stores'}
+                to={`${store.category === foodCategory ? '/dining' : '/stores'}#store-${store.id}`}
               >
                 <b>{store.name}</b>
                 <span>
                   {store.category || 'Mall store'}
                   {' · '}
-                  {store.floor || 'Floor details pending'}
+                  {store.floor && store.floor !== pendingFloor ? store.floor : 'Floor details to be confirmed'}
                 </span>
               </Link>
             ))
@@ -177,13 +182,14 @@ function MallSearch() {
 
 export default function Home() {
   const reduceMotion = useReducedMotion()
+  const cinemaBooking = getCinemaBooking()
 
   return (
     <main className="home-page">
 
       {/* HERO SECTION */}
 
-      <section className="hero">
+      <section className="hero" aria-labelledby="home-title">
         <div className="hero-content">
 
           <motion.div
@@ -194,13 +200,13 @@ export default function Home() {
           >
             <span className="hero-kicker">Kumbakonam Premier Mall</span>
 
-            <h1>
+            <h1 id="home-title">
               Good days<br />
               start <em>here.</em>
             </h1>
 
             <p>
-              Explore stores, dining and entertainment, and plan your next day out in Kumbakonam.
+              A favourite store, a meal together, a film on the big screen. Make a day of it in Kumbakonam.
             </p>
 
             <div className="hero-actions">
@@ -223,7 +229,7 @@ export default function Home() {
             className="hero-photo"
             src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=1600&q=85"
             srcSet="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=960&q=85 960w, https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=1600&q=85 1600w, https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=2000&q=85 2000w"
-            sizes="(max-width: 650px) 100vw, 55vw"
+            sizes="100vw"
             alt="Illustrative shopping centre atrium with multiple retail levels"
             fetchpriority="high"
           />
@@ -289,7 +295,7 @@ export default function Home() {
         <div className="container">
 
           <SectionHeading
-            eyebrow="Shop · Dine · Discover"
+              eyebrow="Explore Premier Mall"
             title="Make a day of it."
             action={
               <Link className="text-link" to="/experiences">
@@ -316,19 +322,13 @@ export default function Home() {
               >
                 <Link to={card.path} className="experience-card">
                   <img
-                    src={`${card.image}?w=900&q=85`}
-                    srcSet={`${card.image}?w=480&q=85 480w, ${card.image}?w=900&q=85 900w, ${card.image}?w=1200&q=85 1200w`}
-                    sizes="(max-width: 650px) calc(100vw - 32px), (max-width: 1280px) 33vw, 404px"
+                    src={card.image}
                     alt={card.alt}
                     loading="lazy"
                     decoding="async"
                   />
 
                   <div className="exp-overlay">
-                    <span>
-                      {card.category}
-                    </span>
-
                     <h3>{card.title}</h3>
 
                     <b>
@@ -395,6 +395,54 @@ export default function Home() {
 
       </section>
 
+
+      {diningStores.length > 0 && (
+        <section className="home-dining" aria-labelledby="home-dining-title">
+          <div className="container home-dining-layout">
+            <div className="home-chapter-copy">
+              <span className="eyebrow">Dining</span>
+              <h2 id="home-dining-title">Good food.<br />Better company.</h2>
+              <p>Pick up a quick bite, meet over lunch, or make time for something sweet.</p>
+              <Link className="btn btn-primary" to="/dining">
+                Browse dining <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+            <ul className="home-dining-selection" aria-label="Featured dining brands">
+              {diningStores.filter(store => store.image).slice(0, 4).map(store => (
+                <li key={store.id}>
+                  <Link to={`/dining#store-${store.id}`}>
+                    <img src={store.image} alt="" loading="lazy" decoding="async" />
+                    <span>{store.name}</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="home-cinema" aria-labelledby="home-cinema-title">
+        <div className="container home-cinema-layout">
+          <figure>
+            <img src="/assets/entertainment/cinema.webp" alt="Plush red cinema seats in a dark auditorium" loading="lazy" decoding="async" />
+            <figcaption>Illustrative image</figcaption>
+          </figure>
+          <div className="home-chapter-copy">
+            <span className="eyebrow"><Clapperboard size={17} aria-hidden="true" /> At the cinema</span>
+            <h2 id="home-cinema-title">{mall.cinema.name}</h2>
+            <p>Make a film part of your day out, from an afternoon show to an evening with friends.</p>
+            <div className="home-chapter-actions">
+              {cinemaBooking && (
+                <a className="btn btn-white" href={cinemaBooking.url} target="_blank" rel="noopener noreferrer">
+                  Book movie tickets <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              )}
+              <Link className="text-link" to="/experiences">Explore entertainment <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* OFFERS SECTION */}
 

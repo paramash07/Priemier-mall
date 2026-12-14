@@ -72,7 +72,7 @@ export default function VisitorGuide() {
               >
                 Get Directions <ArrowUpRight size={18} aria-hidden="true" />
               </a>
-              <a className="btn btn-glass" href="#contact-inquiries">
+              <a className="btn btn-outline" href="#contact-inquiries">
                 Contact Us
               </a>
             </div>
@@ -80,26 +80,17 @@ export default function VisitorGuide() {
 
           <aside className="vg-glance-card" aria-label="Visit summary">
             <div className="vg-glance-header">
-              <img
-                src={mall.logo}
-                alt={`${mall.name} emblem`}
-                width="44"
-                height="44"
-              />
-              <div>
-                <b>{mall.name}</b>
-                <small>Chettimandapam, Kumbakonam</small>
-              </div>
+              <span className="eyebrow">Before you arrive</span>
             </div>
 
             <ul className="vg-glance-list">
               <li>
                 <MapPin size={17} aria-hidden="true" />
-                <span>1/98, Sowdambika Nagar Road, Kumbakonam 612001</span>
+                <address>{mall.address}</address>
               </li>
               <li>
                 <Clock3 size={17} aria-hidden="true" />
-                <span>{mall.tentativeHours.timing} (Indicative)</span>
+                <span>{mall.tentativeHours.timing} <small>Indicative opening hours</small></span>
               </li>
               <li>
                 <CircleParking size={17} aria-hidden="true" />

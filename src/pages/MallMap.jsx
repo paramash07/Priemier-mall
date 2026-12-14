@@ -14,7 +14,6 @@ import {
 } from 'lucide-react'
 
 import { categories, foodCategory, pendingFloor, stores } from '../data/mallData'
-import { mall } from '../config/mall'
 import SectionHeading from '../components/SectionHeading'
 import './MallMap.css'
 
@@ -71,63 +70,21 @@ export default function MallMap() {
               <a className="btn mm-btn-gold" href="#store-finder">
                 Search Store Finder <ArrowDown size={17} aria-hidden="true" />
               </a>
-              <Link className="btn btn-glass" to="/visitor-guide">
-                Visitor Guide <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
+              <a className="btn btn-glass" href="#mm-floor-plan">
+                Floor plan status <ArrowDown size={17} aria-hidden="true" />
+              </a>
             </div>
           </motion.div>
 
           <aside className="mm-hero-panel" aria-label="Directory summary">
-            <div className="mm-panel-header">
-              <img
-                src={mall.logo}
-                alt={`${mall.name} emblem`}
-                width="44"
-                height="44"
-              />
-              <div>
-                <span>{mall.name}</span>
-                <b>{stores.length} Confirmed Directory Listings</b>
-              </div>
-            </div>
+            <MapPin size={28} aria-hidden="true" />
+            <strong>{stores.length}</strong>
+            <span>Confirmed directory listings</span>
             <p className="mm-panel-note">
               Search confirmed retail and dining brands below. Confirmed floor details
               are shown where available.
             </p>
           </aside>
-        </div>
-      </section>
-
-      {/* FLOOR SELECTOR & OFFICIAL FLOOR PLAN PLACEHOLDER */}
-      <section className="section soft-section" aria-labelledby="mm-floor-heading">
-        <div className="container">
-          <SectionHeading
-            id="mm-floor-heading"
-            title="Official floor plan"
-          />
-
-          <div className="mm-floor-shell">
-            <div className="mm-map-placeholder">
-              <div className="mm-map-icon" aria-hidden="true">
-                <Map size={28} />
-              </div>
-              <h3>Floor plan awaiting approval</h3>
-              <p>
-                Use the store finder for floor details that are available now.
-              </p>
-              <div className="mm-map-links">
-                <Link className="text-link" to="/stores">
-                  Browse Stores <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-                <Link className="text-link" to="/dining">
-                  Browse Dining <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-                <Link className="text-link" to="/visitor-guide">
-                  Visitor Guide <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -229,6 +186,39 @@ export default function MallMap() {
             )}
           </div>
         )}
+      </section>
+
+      {/* OFFICIAL FLOOR PLAN NOTICE */}
+      <section className="section soft-section" id="mm-floor-plan" aria-labelledby="mm-floor-heading" tabIndex={-1}>
+        <div className="container">
+          <SectionHeading
+            id="mm-floor-heading"
+            title="Official floor plan"
+          />
+
+          <div className="mm-floor-shell">
+            <div className="mm-map-placeholder">
+              <div className="mm-map-icon" aria-hidden="true">
+                <Map size={28} />
+              </div>
+              <h3>Floor plan awaiting approval</h3>
+              <p>
+                Use the store finder for floor details that are available now.
+              </p>
+              <div className="mm-map-links">
+                <Link className="text-link" to="/stores">
+                  Browse Stores <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+                <Link className="text-link" to="/dining">
+                  Browse Dining <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+                <Link className="text-link" to="/visitor-guide">
+                  Visitor Guide <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* STORE DISCOVERY */}
