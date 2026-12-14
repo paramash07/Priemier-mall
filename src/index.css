@@ -8,8 +8,8 @@
 ========================================= */
 
 :root {
-  --container-gutter: 24px;
-  --content-width: 1240px;
+  --container-gutter: clamp(18px, 3vw, 44px);
+  --content-width: 1480px;
   --navy: #231a16;
   --navy-soft: #352720;
   --ink: #2b221d;
