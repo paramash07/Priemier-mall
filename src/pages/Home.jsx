@@ -16,7 +16,7 @@ import {
   Store
 } from 'lucide-react'
 
-import { stores } from '../data/mallData'
+import { foodCategory, retailStores, stores } from '../data/mallData'
 import { mall } from '../config/mall'
 import SectionHeading from '../components/SectionHeading'
 import StoreCard from '../components/StoreCard'
@@ -35,37 +35,34 @@ const fade = {
 
 const experienceCards = [
   {
-    number: '01',
+    key: 'shopping',
     category: 'SHOPPING',
     title: <>Find your<br />next favourite.</>,
     link: 'Explore stores',
     path: '/stores',
     image:
       'https://images.unsplash.com/photo-1441986300917-64674bd600d8',
-    alt: 'Modern fashion retail shopping interior',
-    className: 'exp-large'
+    alt: 'Modern fashion retail shopping interior'
   },
   {
-    number: '02',
+    key: 'dining',
     category: 'DINING',
     title: <>Good food.<br />Great company.</>,
     link: 'Explore dining',
     path: '/dining',
     image:
       'https://images.unsplash.com/photo-1555396273-367ea4eb4db5',
-    alt: 'Contemporary restaurant interior',
-    className: ''
+    alt: 'Contemporary restaurant interior'
   },
   {
-    number: '03',
+    key: 'entertainment',
     category: 'ENTERTAINMENT',
     title: <>Let the fun<br />begin.</>,
     link: 'See experiences',
     path: '/experiences',
     image:
       'https://images.unsplash.com/photo-1511512578047-dfb367046420',
-    alt: 'Gaming entertainment setup',
-    className: ''
+    alt: 'Gaming entertainment setup'
   }
 ]
 
@@ -97,13 +94,7 @@ function MallSearch() {
   }, [query])
 
   return (
-    <section className="section container">
-
-      <SectionHeading
-        eyebrow="FIND YOUR FAVOURITE"
-        title="What are you in the mood for?"
-        text="A little browsing, a delicious bite or a fun day out. It all starts here."
-      />
+    <div className="mall-search" role="search" aria-label="Mall directory">
 
       <div className="search-box">
         <Search aria-hidden="true" />
@@ -140,7 +131,7 @@ function MallSearch() {
             matches.map(store => (
               <Link
                 key={store.id}
-                to="/stores"
+                to={store.category === foodCategory ? '/dining' : '/stores'}
               >
                 <b>{store.name}</b>
                 <span>
@@ -179,7 +170,7 @@ function MallSearch() {
         </Link>
       </div>
 
-    </section>
+    </div>
   )
 }
 
@@ -192,27 +183,14 @@ export default function Home() {
       {/* HERO SECTION */}
 
       <section className="hero">
-        <img
-          className="hero-photo"
-          src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=1600&q=85"
-          srcSet="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=960&q=85 960w, https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=1600&q=85 1600w, https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=2000&q=85 2000w"
-          sizes="(max-width: 650px) 720px, 100vw"
-          alt=""
-          fetchpriority="high"
-        />
-        <div className="hero-shade" aria-hidden="true" />
-
-        <div className="container hero-content">
+        <div className="hero-content">
 
           <motion.div
             initial={reduceMotion ? false : 'hidden'}
             animate="show"
             variants={fade}
           >
-            <span className="hero-kicker">
-              <span />
-              A NEW WAY TO SPEND YOUR DAY
-            </span>
+            <span className="hero-kicker">Kumbakonam Premier Mall</span>
 
             <h1>
               Good days<br />
@@ -220,9 +198,7 @@ export default function Home() {
             </h1>
 
             <p>
-              From the little things you love to the moments
-              you'll remember. Discover Kumbakonam Premier Mall
-              and start planning your next day out.
+              Explore stores, dining and entertainment, and plan your next day out in Kumbakonam.
             </p>
 
             <div className="hero-actions">
@@ -238,26 +214,25 @@ export default function Home() {
             </div>
           </motion.div>
 
-          <div className="hero-note">
-            <span>01 / 04</span>
-            <span>SHOP · DINE · DISCOVER</span>
-          </div>
-
         </div>
 
-        <div className="hero-sticker">
-          <Sparkles size={18} />
-          <span>
-            Make room<br />
-            for fun.
-          </span>
-        </div>
+        <figure className="hero-visual">
+          <img
+            className="hero-photo"
+            src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=1600&q=85"
+            srcSet="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=960&q=85 960w, https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=1600&q=85 1600w, https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=2000&q=85 2000w"
+            sizes="(max-width: 650px) 100vw, 55vw"
+            alt="Illustrative shopping centre atrium with multiple retail levels"
+            fetchpriority="high"
+          />
+          <figcaption>Illustrative image</figcaption>
+        </figure>
       </section>
 
 
       {/* QUICK NAVIGATION */}
 
-      <section className="quick-strip container">
+      <nav aria-label="Explore the mall" className="quick-strip container">
 
         <Link to="/stores">
           <span className="quick-icon peach">
@@ -303,21 +278,17 @@ export default function Home() {
           <ArrowUpRight />
         </Link>
 
-      </section>
-
-
-      <MallSearch />
+      </nav>
 
 
       {/* EXPERIENCE SECTION */}
 
-      <section className="section soft-section">
+      <section className="section soft-section home-discovery">
         <div className="container">
 
           <SectionHeading
-            eyebrow="A PLACE FOR EVERY PLAN"
+            eyebrow="Shop · Dine · Discover"
             title="Make a day of it."
-            text="Whether it's a quick stop or a full day out, there's always something to discover."
             action={
               <Link className="text-link" to="/experiences">
                 Explore experiences
@@ -330,8 +301,7 @@ export default function Home() {
 
             {experienceCards.map((card, index) => (
               <motion.div
-                key={card.number}
-                className={card.className || undefined}
+                key={card.key}
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -345,9 +315,7 @@ export default function Home() {
                   <img
                     src={`${card.image}?w=900&q=85`}
                     srcSet={`${card.image}?w=480&q=85 480w, ${card.image}?w=900&q=85 900w, ${card.image}?w=1200&q=85 1200w`}
-                    sizes={card.className
-                      ? '(max-width: 650px) calc(100vw - 34px), (max-width: 1000px) calc(100vw - 48px), 455px'
-                      : '(max-width: 650px) calc(100vw - 34px), (max-width: 1000px) 50vw, 337px'}
+                    sizes="(max-width: 650px) calc(100vw - 32px), (max-width: 1280px) 33vw, 404px"
                     alt={card.alt}
                     loading="lazy"
                     decoding="async"
@@ -355,7 +323,7 @@ export default function Home() {
 
                   <div className="exp-overlay">
                     <span>
-                      {card.number} / {card.category}
+                      {card.category}
                     </span>
 
                     <h3>{card.title}</h3>
@@ -372,8 +340,7 @@ export default function Home() {
           </div>
 
           <p className="section-note">
-            Illustrative imagery. Mall facilities and tenant details
-            will be updated with confirmed information.
+            Illustrative imagery.
           </p>
 
         </div>
@@ -382,12 +349,11 @@ export default function Home() {
 
       {/* STORE DIRECTORY */}
 
-      <section className="section container">
+      <section className="section container home-directory">
 
         <SectionHeading
-          eyebrow="THE MALL DIRECTORY"
+          eyebrow="The mall directory"
           title="Meet your new favourites."
-          text="Explore the stores and destinations at Kumbakonam Premier Mall."
           action={
             <Link className="text-link" to="/stores">
               View all stores
@@ -396,9 +362,11 @@ export default function Home() {
           }
         />
 
-        {stores.length > 0 ? (
+        <MallSearch />
+
+        {retailStores.length > 0 ? (
           <div className="store-grid">
-            {stores.slice(0, 4).map(store => (
+            {retailStores.slice(0, 4).map(store => (
               <StoreCard key={store.id} store={store} />
             ))}
           </div>
@@ -431,13 +399,8 @@ export default function Home() {
         <div className="container offer-inner">
 
           <div>
-            <span className="eyebrow light">
-              LITTLE EXTRAS, BIG SMILES
-            </span>
-
             <h2>
-              There's always<br />
-              <em>more to discover.</em>
+              There's always more to discover.
             </h2>
 
             <p>
@@ -445,21 +408,12 @@ export default function Home() {
               and exciting announcements.
             </p>
 
-            <Link className="btn btn-white" to="/offers">
-              Explore offers
-              <ArrowUpRight size={18} />
-            </Link>
           </div>
 
-          <div className="offer-orbit">
-            <span>
-              GOOD<br />
-              THINGS<br />
-              HAPPEN<br />
-              HERE
-            </span>
-            <Sparkles />
-          </div>
+          <Link className="btn btn-white" to="/offers">
+            Explore offers
+            <ArrowUpRight size={18} />
+          </Link>
 
         </div>
       </section>

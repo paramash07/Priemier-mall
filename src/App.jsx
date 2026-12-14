@@ -7,6 +7,7 @@ import Footer from './components/Footer'
 
 import Home from './pages/Home'
 import Directory from './pages/Directory'
+import Entertainment from './pages/Entertainment'
 import InfoPage from './pages/InfoPage'
 
 function ScrollToTop() {
@@ -21,7 +22,7 @@ function ScrollToTop() {
 
 function NotFound() {
   return (
-    <main className="section container">
+    <main className="section container not-found">
       <span className="eyebrow">404 · PAGE NOT FOUND</span>
       <h1>Looks like this page took a wrong turn.</h1>
       <p>The page you're looking for doesn't exist or may have moved.</p>
@@ -38,9 +39,9 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/stores" element={<Directory />} />
-        <Route path="/dining" element={<Directory diningOnly />} />
-        <Route path="/experiences" element={<InfoPage type="experiences" />} />
+        <Route path="/stores" element={<Directory key="stores" />} />
+        <Route path="/dining" element={<Directory key="dining" diningOnly />} />
+        <Route path="/experiences" element={<Entertainment />} />
         <Route path="/offers" element={<InfoPage type="offers" />} />
         <Route path="/visitor-guide" element={<InfoPage type="visitor-guide" />} />
         <Route path="/mall-map" element={<InfoPage type="mall-map" />} />

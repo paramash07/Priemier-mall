@@ -1,0 +1,494 @@
+.entertainment-page {
+  --entertainment-ink: var(--navy);
+  --entertainment-night: #192a42;
+  --entertainment-gold: var(--gold-light);
+  --entertainment-muted: var(--muted);
+}
+
+.entertainment-page [id][tabindex="-1"] {
+  scroll-margin-top: 18px;
+}
+
+.entertainment-page section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.entertainment-page section[tabindex="-1"]:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .16em;
+}
+
+.entertainment-hero {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background: var(--entertainment-ink);
+}
+
+.entertainment-hero-image,
+.entertainment-hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.entertainment-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.entertainment-hero::after {
+  content: '';
+  background:
+    linear-gradient(90deg, #101d32f8 0%, #101d32d6 36%, #101d3226 84%),
+    linear-gradient(0deg, #101d32a8, transparent 42%);
+  pointer-events: none;
+}
+
+.entertainment-hero-inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(360px, 36vw, 494px);
+  padding-block: 42px 64px;
+}
+
+.entertainment-hero-copy {
+  max-width: 730px;
+}
+
+.entertainment-hero h1 {
+  margin: 0;
+  font: 400 clamp(42px, 5.5vw, 76px)/1.02 var(--display-font);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.entertainment-hero h1 span {
+  display: block;
+  color: var(--entertainment-gold);
+}
+
+.entertainment-hero p {
+  max-width: 440px;
+  margin: 17px 0 21px;
+  color: #e4e9f5;
+  font-size: clamp(15px, 1.55vw, 18px);
+  line-height: 1.65;
+}
+
+.entertainment-page .entertainment-gold-button {
+  min-height: 48px;
+  padding: 12px 18px;
+  background: var(--entertainment-gold);
+  color: #171f35;
+  font-size: 13px;
+}
+
+.entertainment-page .entertainment-gold-button:hover {
+  background: #ffe2ac;
+}
+
+.entertainment-page .entertainment-gold-button:focus-visible {
+  outline-color: #fff;
+}
+
+.entertainment-hero-caption {
+  position: absolute;
+  right: 0;
+  bottom: 35px;
+  color: #f0f3fb;
+  font-size: 11px;
+}
+
+.entertainment-jump-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: -14px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.entertainment-jump-nav a {
+  display: flex;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.entertainment-jump-nav a:hover {
+  background: var(--paper);
+}
+
+.entertainment-jump-nav svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.entertainment-cinema-section,
+.entertainment-section {
+  padding-block: var(--section-space);
+}
+
+.entertainment-cinema {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--entertainment-ink);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.entertainment-cinema-copy {
+  align-self: center;
+  padding: clamp(22px, 3.5vw, 48px);
+}
+
+.entertainment-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 11px;
+  background: #f3ead9;
+  color: var(--accent);
+}
+
+.entertainment-cinema .entertainment-icon {
+  background: #ffffff13;
+  color: var(--entertainment-gold);
+}
+
+.entertainment-cinema h2,
+.entertainment-heading h2,
+.entertainment-visit h2 {
+  margin: 0;
+  font: 400 clamp(31px, 4.2vw, 51px)/1.08 var(--display-font);
+  letter-spacing: -.04em;
+}
+
+.entertainment-cinema h2 {
+  margin-block: 15px 12px;
+}
+
+.entertainment-cinema-copy p {
+  margin-bottom: 19px;
+  color: #dce3f3;
+  line-height: 1.65;
+}
+
+.entertainment-cinema-details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  padding: 8px 13px;
+  border: 1px solid #ffd28a8c;
+  border-radius: 8px;
+  color: var(--entertainment-gold);
+  font-size: 13px;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+
+.entertainment-cinema-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.entertainment-cinema-details summary:hover {
+  background: #ffd28a18;
+}
+
+.entertainment-cinema-details summary:focus-visible,
+.entertainment-cinema-details a:focus-visible {
+  outline-color: var(--entertainment-gold);
+}
+
+.entertainment-cinema-details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.entertainment-cinema-details > div {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.entertainment-cinema-details > div p {
+  margin-bottom: 8px;
+}
+
+.entertainment-cinema-details a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 6px;
+  color: var(--entertainment-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.entertainment-photo {
+  position: relative;
+  min-width: 0;
+  min-height: 256px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #dfe5ef;
+}
+
+.entertainment-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entertainment-photo figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #111a32e8;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.entertainment-cinema-photo {
+  min-height: 288px;
+  border-radius: 0;
+  background: #392335;
+}
+
+.entertainment-kids {
+  background: var(--paper);
+}
+
+.entertainment-kids .entertainment-photo img {
+  object-position: center 66%;
+}
+
+.entertainment-heading {
+  margin-bottom: 18px;
+}
+
+.entertainment-heading p {
+  margin-top: 9px;
+  color: var(--entertainment-muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.entertainment-split {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 16px;
+}
+
+.entertainment-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.entertainment-concept {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.entertainment-concept-copy {
+  display: grid;
+  gap: 9px;
+  padding: clamp(13px, 1.8vw, 20px);
+}
+
+.entertainment-concept h3 {
+  margin-bottom: 5px;
+  font: 800 clamp(17px, 1.8vw, 21px)/1.2 Manrope, sans-serif;
+  letter-spacing: -.025em;
+}
+
+.entertainment-concept p {
+  color: var(--entertainment-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.entertainment-kids .entertainment-concept:nth-child(2) .entertainment-icon {
+  background: #ffe9ed;
+  color: #a34058;
+}
+
+.entertainment-kids .entertainment-concept:nth-child(3) .entertainment-icon {
+  background: #e2f3ed;
+  color: #216f57;
+}
+
+.entertainment-kids .entertainment-concept:nth-child(4) .entertainment-icon {
+  background: #fff1cf;
+  color: #805318;
+}
+
+.entertainment-gaming {
+  color: #fff;
+  background: var(--entertainment-ink);
+}
+
+.entertainment-gaming .entertainment-heading p {
+  color: var(--entertainment-gold);
+}
+
+.entertainment-gaming .entertainment-concept {
+  background: var(--entertainment-night);
+  border-color: #ffffff26;
+}
+
+.entertainment-gaming .entertainment-concept-copy {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.entertainment-gaming .entertainment-photo {
+  min-height: 0;
+  aspect-ratio: 2 / 1;
+  border-radius: 0;
+  background: #252743;
+}
+
+.entertainment-gaming .entertainment-photo img {
+  object-position: center 45%;
+}
+
+.entertainment-gaming .entertainment-icon {
+  color: var(--entertainment-gold);
+  background: #ffffff13;
+}
+
+.entertainment-gaming .entertainment-concept p {
+  color: #cbd4e9;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .entertainment-gaming .entertainment-concept {
+    transition: border-color .25s ease;
+  }
+
+  .entertainment-gaming .entertainment-photo img {
+    transition: transform .4s ease;
+  }
+
+  .entertainment-gaming .entertainment-concept:hover {
+    border-color: #c8a45d99;
+  }
+
+  .entertainment-gaming .entertainment-concept:hover img {
+    transform: scale(1.035);
+  }
+}
+
+.entertainment-family {
+  background: var(--paper);
+}
+
+.entertainment-family .entertainment-split {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+}
+
+.entertainment-visit-section {
+  padding-block: var(--section-space);
+}
+
+.entertainment-visit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(21px, 3.8vw, 44px);
+  border-left: 4px solid var(--entertainment-gold);
+  border-radius: var(--radius);
+  background: var(--entertainment-night);
+  color: #fff;
+}
+
+.entertainment-visit h2 {
+  max-width: 22ch;
+  font-size: clamp(29px, 4.2vw, 48px);
+}
+
+@media (max-width: 800px) {
+  .entertainment-split,
+  .entertainment-family .entertainment-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entertainment-split > .entertainment-photo {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 650px) {
+  .entertainment-hero-inner {
+    min-height: 345px;
+    padding-block: 32px 60px;
+  }
+
+  .entertainment-hero::after {
+    background: linear-gradient(90deg, #10162bdc, #10162b65),
+      linear-gradient(0deg, #10162bcb, #10162b30 80%);
+  }
+
+  .entertainment-hero h1 {
+    font-size: clamp(38px, 9vw, 53px);
+  }
+
+  .entertainment-jump-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .entertainment-cinema {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 16px;
+  }
+
+  .entertainment-cinema-photo {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .entertainment-kids .entertainment-split > .entertainment-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .entertainment-gaming .entertainment-concept-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entertainment-page .entertainment-gold-button:hover {
+    transform: none;
+  }
+}

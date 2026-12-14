@@ -18,19 +18,18 @@ export default function Footer() {
         {/* Mall branding */}
         <div className="footer-brand">
           <Link to="/" className="footer-brand-name">
-            <b>PREMIER</b>
-            <small>KUMBAKONAM MALL</small>
+            <b>Premier Mall</b>
+            <small>Kumbakonam</small>
           </Link>
 
           <p>
-            A place to shop, eat, explore and make memories.
-            Your day, your way.
+            Shopping, dining and entertainment in Kumbakonam.
           </p>
         </div>
 
         {/* Explore */}
         <div>
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           <Link to="/stores">Stores</Link>
           <Link to="/dining">Dining</Link>
           <Link to="/experiences">Experiences</Link>
@@ -39,7 +38,7 @@ export default function Footer() {
 
         {/* Visitor links */}
         <div>
-          <h4>Plan your visit</h4>
+          <h2>Plan your visit</h2>
           <Link to="/visitor-guide">Visitor guide</Link>
           <Link to="/mall-map">Mall map</Link>
           <Link to="/contact">Contact us</Link>
@@ -48,7 +47,7 @@ export default function Footer() {
 
         {/* Contact information */}
         <div className="footer-contact">
-          <h4>Visitor information</h4>
+          <h2>Visitor information</h2>
 
           <p>
             <MapPin size={17} />
@@ -91,7 +90,6 @@ export default function Footer() {
           © {new Date().getFullYear()} {mall.name}. All rights reserved.
         </span>
 
-        <span>Official mall information</span>
       </div>
 
     </footer>

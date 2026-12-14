@@ -1,0 +1,285 @@
+import { readdir } from 'node:fs/promises'
+import { join } from 'node:path'
+import { auditAccessibility, auditImages, auditLayout, expect, test } from './site-audit.js'
+
+const retail = [
+  ['Adidas', 'Clothing', 'First Floor', 'adidas'],
+  ['The Pant Project', 'Clothing', 'Third Floor', 'the-pant-project'],
+  ['iPlanet', 'Electronics', 'First Floor', 'iplanet'],
+  ['Max Fashion', 'Clothing', 'Second Floor', 'max'],
+  ['Lenskart', 'Accessories', 'First Floor', 'lenskart'],
+  ['Reliance Digital', 'Electronics', 'Third Floor', 'reliance-digital'],
+  ['Crocs', 'Clothing', 'First Floor', 'crocs'],
+  ['Joyalukkas', 'Accessories', 'Second Floor', 'joyalukkas'],
+  ['Wildcraft', 'Accessories', 'First Floor', 'wildcraft']
+]
+const dining = [
+  ['The Belgian Waffle Co.', 'belgian-waffle'], ['Burger King', null],
+  ['KFC', 'kfc'], ['Subway', 'subway'], ['ChicKing', 'chicking'],
+  ['GOPIZZA', 'gopizza'], ['WOW! Momo', 'wow-momo'], ['Rolls King', 'rolls-king'],
+  ['Beijing Bites', 'beijing-bites'], ["McDonald's", 'mcdonalds']
+]
+const pages = [
+  { slug: 'home', path: '/', heading: /Good days\s*start here\./, source: 'src/pages/Home.jsx:190' },
+  { slug: 'stores', path: '/stores', heading: 'Find your kind of store.', source: 'src/pages/Directory.jsx:38' },
+  { slug: 'dining', path: '/dining', heading: 'Good things are on the menu.', source: 'src/pages/Directory.jsx:38' },
+  { slug: 'entertainment', path: '/experiences', heading: "More Than Shopping. It's Entertainment.", source: 'src/pages/Entertainment.jsx:94' }
+]
+
+async function openPage(page, path, heading) {
+  const response = await page.goto(path, { waitUntil: 'domcontentloaded' })
+  expect(response.status(), `HTTP response for ${path}`).toBe(200)
+  expect(new URL(page.url()).pathname).toBe(path)
+  expect(response.request().redirectedFrom(), 'No unexpected redirect').toBeNull()
+  const main = page.getByRole('main')
+  await expect(main).toBeVisible()
+  await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1)
+  if (heading) await expect(main.getByRole('heading', { level: 1 })).toHaveText(heading)
+  return main
+}
+
+async function openMenu(page, keyboard = false) {
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' })
+  const toggle = page.getByRole('button', { name: 'Open menu' })
+  if (await toggle.isVisible()) {
+    if (keyboard) await toggle.press('Enter')
+    else await toggle.click()
+    await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true')
+  }
+  await expect(navigation).toBeVisible()
+  return navigation
+}
+
+async function follow(page, locator, path) {
+  await expect(locator).toHaveAttribute('href', path)
+  await locator.click()
+  await expect.poll(() => new URL(page.url()).pathname).toBe(path)
+  await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('main').getByRole('heading', { level: 1 })).not.toHaveText(/wrong turn/i)
+}
+
+async function expectCardLogo(card, name, file) {
+  const logo = card.getByRole('img', { name: `${name} logo`, exact: true })
+  await expect(logo).toHaveAttribute('src', `/assets/shops/${file}.png`)
+  await logo.scrollIntoViewIfNeeded()
+  await expect.poll(() => logo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
+}
+
+for (const route of pages) {
+  test(`${route.slug} – page loads, images decode, and responsive layout is usable`, async ({ page, audit }, testInfo) => {
+    const main = await openPage(page, route.path, route.heading)
+    await expect(page.getByRole('banner')).toBeVisible()
+    await expect(page.getByRole('contentinfo')).toBeVisible()
+    await page.evaluate(() => document.fonts.ready.then(() => true))
+
+    if (route.path === '/') {
+      for (const card of await main.locator('.experience-card').all()) {
+        await card.scrollIntoViewIfNeeded()
+        await expect.poll(() => card.evaluate(el => Number(getComputedStyle(el.parentElement).opacity))).toBe(1)
+      }
+    }
+    const broken = await auditImages(page, audit)
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    const layout = await auditLayout(page, audit, route.source)
+    const accessibility = await auditAccessibility(page, audit, route.source)
+
+    const device = { 'desktop-1440': 'desktop', 'mobile-390': 'mobile' }[testInfo.project.name]
+    if (device) {
+      const path = join(testInfo.config.metadata.qaOutput, 'screenshots', `${route.slug}-${device}.png`)
+      await page.screenshot({ path, fullPage: true, animations: 'disabled' })
+      await testInfo.attach(`${route.slug}-${device}.png`, { path, contentType: 'image/png' })
+    }
+
+    expect.soft(broken, 'All page images decode, including lazy images and stock photography').toEqual([])
+    expect.soft(layout, 'No clipping, horizontal overflow, or overlap in audited controls and sections').toEqual([])
+    expect.soft(accessibility, 'Images, control names, and main heading hierarchy meet basic accessibility checks').toEqual([])
+  })
+}
+
+test('Home – hero, discovery cards, directory previews and search point to the correct routes', async ({ page }) => {
+  const main = await openPage(page, '/', pages[0].heading)
+  const hero = main.locator('.hero')
+  await expect(hero.locator('.hero-photo')).toHaveAttribute('src', /images\.unsplash\.com\//)
+  await expect(main.getByRole('heading', { name: 'Meet your new favourites.' })).toBeVisible()
+  await expect(main.getByRole('heading', { name: 'Make a day of it.' })).toBeVisible()
+  await expect(main.locator('.store-card h3')).toHaveText(retail.slice(0, 4).map(([name]) => name))
+  await expect(main.locator('.experience-card')).toHaveCount(3)
+  const quick = main.locator('.quick-strip')
+  for (const [label, path] of [['Shop', '/stores'], ['Dine', '/dining'], ['Experience', '/experiences']]) {
+    await expect(quick.getByRole('link', { name: new RegExp(`^${label}`) })).toHaveAttribute('href', path)
+  }
+  await follow(page, hero.getByRole('link', { name: 'Explore the mall' }), '/stores')
+  await page.goBack()
+  await follow(page, hero.getByRole('link', { name: 'Plan your visit' }), '/visitor-guide')
+  await page.goBack()
+
+  const search = main.getByRole('searchbox', { name: 'Search mall directory' })
+  await search.fill('Subway')
+  await expect(main.locator('.search-results').getByRole('link', { name: /Subway/ })).toHaveAttribute('href', '/dining')
+  await search.fill('Adidas')
+  await expect(main.locator('.search-results').getByRole('link', { name: /Adidas/ })).toHaveAttribute('href', '/stores')
+  await main.getByRole('button', { name: 'Clear search' }).click()
+  await expect(search).toBeEmpty()
+  await expect(search).toBeFocused()
+})
+
+test('Stores – all nine listings have the expected category, floor, and local logo', async ({ page }) => {
+  const main = await openPage(page, '/stores', pages[1].heading)
+  await expect(main.locator('.store-card h3')).toHaveText(retail.map(([name]) => name))
+  for (const [name, category, floor, file] of retail) {
+    await test.step(name, async () => {
+      const card = main.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })
+      await expect(card.getByText(category, { exact: true })).toBeVisible()
+      await expect(card.getByText(floor, { exact: true })).toBeVisible()
+      await expectCardLogo(card, name, file)
+    })
+  }
+})
+
+test('Stores – keyboard-accessible filters, search combinations, empty results, and resets', async ({ page }) => {
+  const main = await openPage(page, '/stores')
+  const group = main.getByRole('group', { name: 'Store categories' })
+  const names = main.locator('.store-card h3')
+  const search = main.getByRole('searchbox', { name: 'Search stores' })
+  const filter = name => group.getByRole('button', { name, exact: true })
+  await expect(group.getByRole('button')).toHaveText(['All', 'Clothing', 'Electronics', 'Accessories'])
+  await search.press('Tab')
+  await expect(filter('All')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(filter('Clothing')).toBeFocused()
+  expect(await filter('Clothing').evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none')).toBe(true)
+  await page.keyboard.press('Space')
+  await expect(filter('Clothing')).toHaveAttribute('aria-pressed', 'true')
+  await expect(names).toHaveText(['Adidas', 'The Pant Project', 'Max Fashion', 'Crocs'])
+  await filter('Electronics').click()
+  await expect(names).toHaveText(['iPlanet', 'Reliance Digital'])
+  await filter('Accessories').click()
+  await expect(names).toHaveText(['Lenskart', 'Joyalukkas', 'Wildcraft'])
+  await search.fill('  lensKART  ')
+  await expect(names).toHaveText(['Lenskart'])
+  await filter('Electronics').click()
+  await expect(main.getByRole('heading', { name: 'No stores found' })).toBeVisible()
+  await expect(main.getByRole('status')).toHaveText('0 results')
+  await main.getByRole('button', { name: 'Clear search' }).click()
+  await expect(search).toBeEmpty()
+  await expect(search).toBeFocused()
+  await expect(filter('Electronics')).toHaveAttribute('aria-pressed', 'true')
+  await expect(names).toHaveText(['iPlanet', 'Reliance Digital'])
+  await filter('All').click()
+  await search.fill('clothing')
+  await expect(names).toHaveText(['Adidas', 'The Pant Project', 'Max Fashion', 'Crocs'])
+  await search.fill('no matching tenant')
+  await main.getByRole('button', { name: 'Show all stores' }).click()
+  await expect(names).toHaveCount(9)
+  await search.fill('Crocs')
+  await search.press('Escape')
+  await expect(search).toBeEmpty()
+})
+
+test('Dining – ten listings, unique Subway, expected floor labels, and text-only Burger King', async ({ page }) => {
+  const main = await openPage(page, '/dining', pages[2].heading)
+  await expect(main.locator('.store-card h3')).toHaveText(dining.map(([name]) => name))
+  await expect(main.getByRole('heading', { name: 'Subway', exact: true })).toHaveCount(1)
+  for (const [index, [name, file]] of dining.entries()) {
+    await test.step(name, async () => {
+      const card = main.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })
+      const floor = index < 4 ? 'Fourth Floor' : 'Floor details to be confirmed'
+      await expect(card.getByText(floor, { exact: true })).toBeVisible()
+      if (file) await expectCardLogo(card, name, file)
+      else {
+        await expect(card.getByText('Burger King', { exact: true })).toHaveCount(2)
+        await expect(card.locator('.store-art-placeholder')).toBeVisible()
+        await expect(card.locator('img')).toHaveCount(0)
+      }
+    })
+  }
+  await expect(main.locator('img[src*="burger-king"],img[src*="burger%20king"]')).toHaveCount(0)
+  const publicNames = await readdir(join(process.cwd(), 'public', 'assets', 'shops'))
+  expect(publicNames.filter(name => /burger[\s-]*king/i.test(name))).toEqual([])
+  if (test.info().project.name === 'desktop-1440') {
+    for (const file of ['burger-king.png', 'burger-king.svg', 'burger%20king.png', 'burger-king-pngwing-thumbnail.png']) {
+      const response = await page.request.get(`/assets/shops/${file}`)
+      expect(response.headers()['content-type'] || '', `No public image at ${file}`).not.toMatch(/^image\//i)
+    }
+  }
+})
+
+test('Dining – normalized searches, empty state, and clear/reset restore results', async ({ page }) => {
+  const main = await openPage(page, '/dining')
+  const search = main.getByRole('searchbox', { name: 'Search dining' })
+  const names = main.locator('.store-card h3')
+  for (const [query, expected] of [['subway', 'Subway'], ['wow momo', 'WOW! Momo'], ['mcdonalds', "McDonald's"]]) {
+    await search.fill(query)
+    await expect(names).toHaveText([expected])
+  }
+  await search.fill('unlisted dining brand')
+  await expect(main.getByRole('heading', { name: 'No dining brands found' })).toBeVisible()
+  await main.getByRole('button', { name: 'Show all dining' }).click()
+  await expect(names).toHaveCount(10)
+  await search.fill('KFC')
+  await main.getByRole('button', { name: 'Clear search' }).click()
+  await expect(search).toBeEmpty()
+  await expect(search).toBeFocused()
+  await expect(names).toHaveCount(10)
+})
+
+test('Entertainment – cinema, concept notices, section jumps and Visitor Guide work', async ({ page }) => {
+  const main = await openPage(page, '/experiences', pages[3].heading)
+  await expect(main.getByRole('heading', { name: 'VETRI E-SQUARE' })).toBeVisible()
+  const sections = [
+    ['Cinema', 'cinema', 'VETRI E-SQUARE'],
+    ['Kids play', 'kids-play', 'Kids Play Zone'],
+    ['Gaming', 'gaming', 'Arcade & Gaming'],
+    ['Family time', 'family', 'Family Entertainment']
+  ]
+  for (const text of ['Planned Entertainment Concepts — Details to be confirmed.', 'Gaming Zone — Final attractions to be confirmed.', 'Planned family experiences — Details to be confirmed.']) {
+    await expect(main.getByText(text, { exact: true })).toBeVisible()
+  }
+  const links = main.getByRole('navigation', { name: 'Entertainment sections' })
+  await main.getByRole('link', { name: 'Explore experiences' }).click()
+  await expect(page).toHaveURL(/#entertainment-experiences$/)
+  await expect(links).toBeInViewport()
+  for (const [name, id, heading] of sections) {
+    await links.getByRole('link', { name, exact: true }).click()
+    await expect(page).toHaveURL(new RegExp(`#${id}$`))
+    await expect(main.getByRole('heading', { name: heading })).toBeInViewport({ ratio: 0.9 })
+  }
+  const discover = main.getByText('Discover Cinema', { exact: true })
+  await discover.press('Enter')
+  await expect(main.locator('details')).toHaveAttribute('open', '')
+  await expect(main.locator('details').getByRole('link', { name: 'Visitor Guide' })).toHaveAttribute('href', '/visitor-guide')
+  await follow(page, main.getByRole('region', { name: 'Make Every Visit an Experience.' }).getByRole('link', { name: 'Visitor Guide' }), '/visitor-guide')
+})
+
+test('Navigation – desktop or mobile menu, header/footer routes, back and forward', async ({ page }) => {
+  await openPage(page, '/', pages[0].heading)
+  const navigation = await openMenu(page, true)
+  await follow(page, navigation.getByRole('link', { name: 'Stores', exact: true }), '/stores')
+  await openMenu(page)
+  await follow(page, navigation.getByRole('link', { name: 'Dining', exact: true }), '/dining')
+  await page.goBack()
+  await expect(page).toHaveURL(/\/stores$/)
+  await expect(page.getByRole('heading', { name: pages[1].heading })).toBeVisible()
+  await page.goForward()
+  await expect(page).toHaveURL(/\/dining$/)
+  await expect(page.getByRole('heading', { name: pages[2].heading })).toBeVisible()
+
+  for (const [name, path] of [
+    ['Experiences', '/experiences'], ['Offers', '/offers'], ['Visitor Guide', '/visitor-guide'],
+    ['Plan Your Visit', '/contact'], ['Home', '/']
+  ]) {
+    await openMenu(page)
+    await follow(page, navigation.getByRole('link', { name, exact: true }), path)
+  }
+  const footer = page.getByRole('contentinfo')
+  for (const [name, path] of [
+    ['Stores', '/stores'], ['Dining', '/dining'], ['Experiences', '/experiences'],
+    ['Offers & events', '/offers'], ['Visitor guide', '/visitor-guide'],
+    ['Mall map', '/mall-map'], ['Contact us', '/contact'], ['About the mall', '/about']
+  ]) {
+    await follow(page, footer.getByRole('link', { name, exact: true }), path)
+  }
+  const directions = footer.getByRole('link', { name: 'Get Directions' })
+  await expect(directions).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\//)
+  await follow(page, footer.locator('.footer-brand-name'), '/')
+})

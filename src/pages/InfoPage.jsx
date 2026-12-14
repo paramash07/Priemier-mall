@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
   MapPin,
-  Clock,
   Sparkles,
   CalendarDays
 } from 'lucide-react'
@@ -13,28 +12,17 @@ import { demoOffers } from '../data/mallData'
 import { mall } from '../config/mall'
 
 const content = {
-  experiences: {
-    eyebrow: 'MAKE MEMORIES',
-    title: 'A little more<br/>than shopping.',
-    text: 'Discover ways to spend time together. Confirmed entertainment partners and activities will be added here.',
-    cards: [
-      ['Family time', 'A welcoming day out for all ages.', 'family'],
-      ['Play & discover', 'Explore activities and entertainment.', 'play'],
-      ['Special moments', 'Look out for seasonal celebrations.', 'celebrate']
-    ]
-  },
-
   offers: {
-    eyebrow: 'GOOD THINGS AWAIT',
-    title: 'A little something<br/>extra.',
-    text: 'Check back for seasonal promotions, store offers and special mall-wide events.',
+    eyebrow: 'Offers & events',
+    title: 'A little something extra.',
+    text: 'Find confirmed offers, promotions and events from around the mall.',
     cards: demoOffers.map(x => [x.title, x.detail, x.label])
   },
 
   'visitor-guide': {
-    eyebrow: 'BEFORE YOU ARRIVE',
-    title: 'Make your visit<br/>a breeze.',
-    text: 'Useful visitor information in one place. Check with mall management for the latest visitor facilities and timings.',
+    eyebrow: 'Visitor guide',
+    title: 'Plan your visit.',
+    text: 'Find directions to Kumbakonam Premier Mall and check the latest visitor information before you arrive.',
     cards: [
       [
         'Opening hours',
@@ -55,9 +43,9 @@ const content = {
   },
 
   'mall-map': {
-    eyebrow: 'FIND YOUR WAY',
-    title: 'Explore every<br/>corner.',
-    text: 'A floor-wise directory and interactive map can be connected once the mall floor plan and tenant locations are confirmed.',
+    eyebrow: 'Mall map',
+    title: 'Find your way.',
+    text: 'Browse the store and dining directories for confirmed floor information.',
     cards: [
       ['Ground floor', 'Store directory and amenities — details pending.', 'G'],
       ['Level 1', 'Store directory and amenities — details pending.', '1'],
@@ -66,9 +54,9 @@ const content = {
   },
 
   about: {
-    eyebrow: 'OUR PLACE',
-    title: 'A place to<br/>come together.',
-    text: 'Kumbakonam Premier Mall is presented here with a welcoming, community-first digital experience. Add the approved mall story, facilities and milestones here.',
+    eyebrow: 'About the mall',
+    title: 'A place to come together.',
+    text: 'Explore shopping, dining and entertainment at Kumbakonam Premier Mall in Tamil Nadu.',
     cards: [
       ['Shop', 'Discover a mix of stores and everyday finds.', '01'],
       ['Dine', 'Make room for a relaxed food break.', '02'],
@@ -77,13 +65,13 @@ const content = {
   },
 
   contact: {
-    eyebrow: 'WE’RE HERE TO HELP',
-    title: 'Say hello.<br/>We’d love to hear from you.',
-    text: 'Use the details approved by mall management to connect with visitors and partners.',
+    eyebrow: 'Contact',
+    title: 'Get in touch.',
+    text: 'For directions and visitor information, see the Visitor Guide. Contact details are to be confirmed.',
     cards: [
-      ['General enquiries', 'Official phone and email to be added.', 'phone'],
-      ['Leasing & partnerships', 'Add the mall management contact details.', 'business'],
-      ['Feedback', 'Add an approved feedback channel.', 'message']
+      ['General enquiries', 'Phone and email details are to be confirmed.', 'phone'],
+      ['Leasing & partnerships', 'Leasing contact details are to be confirmed.', 'business'],
+      ['Feedback', 'Feedback contact details are to be confirmed.', 'message']
     ]
   }
 }
@@ -93,13 +81,13 @@ export default function InfoPage({ type }) {
   const icons = [MapPin, Sparkles, CalendarDays]
 
   return (
-    <main className="page-main">
+    <main className="page-main info-page">
 
       <section className="page-hero">
         <div className="container">
           <span className="eyebrow light">{data.eyebrow}</span>
 
-          <h1 dangerouslySetInnerHTML={{ __html: data.title }} />
+          <h1>{data.title}</h1>
 
           <p>{data.text}</p>
 
@@ -113,32 +101,35 @@ export default function InfoPage({ type }) {
 
       <section className="section container">
 
-        <SectionHeading
-          eyebrow="GOOD TO KNOW"
-          title={type === 'offers' ? 'Discover what’s happening' : 'Everything in one place'}
-          text="This section is ready for verified mall information and future content updates."
-        />
+        <SectionHeading title={type === 'offers' ? 'Discover what’s happening' : 'Good to know'} />
 
-        <div className="info-card-grid">
-          {data.cards.map((c, i) => (
-            <article className="info-card" key={c[0]}>
-              <div className={`info-icon tone-${i}`}>
-                <span>
-                  {c[2].length < 3
-                    ? c[2]
-                    : (() => {
-                        const I = icons[i % icons.length]
-                        return <I />
-                      })()
-                  }
-                </span>
-              </div>
+        {data.cards.length > 0 ? (
+          <div className="info-card-grid">
+            {data.cards.map(([title, text, marker], index) => {
+              const Icon = icons[index % icons.length]
 
-              <h3>{c[0]}</h3>
-              <p>{c[1]}</p>
-            </article>
-          ))}
-        </div>
+              return (
+                <article className="info-card" key={title}>
+                  <div className={`info-icon tone-${index}`} aria-hidden="true">
+                    {marker.length < 3 ? marker : <Icon />}
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="visitor-callout info-empty">
+            <div>
+              <h3>Offers and events are to be confirmed</h3>
+              <p>Check back for mall announcements.</p>
+            </div>
+            <Link className="text-link" to="/stores">
+              Explore stores <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        )}
 
         {type === 'visitor-guide' && (
           <div className="visitor-callout">
@@ -161,18 +152,16 @@ export default function InfoPage({ type }) {
         {type === 'mall-map' && (
           <div className="map-placeholder">
             <MapPin size={34} />
-            <h3>Interactive mall map coming next</h3>
+            <h3>Floor plan to be confirmed</h3>
             <p>
-              Upload the approved floor plan to add clickable stores,
-              amenities and directions.
+              The directories show the floor information currently available for stores and dining.
             </p>
+            <div className="info-map-actions">
+              <Link className="text-link" to="/stores">Store directory <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link className="text-link" to="/dining">Dining directory <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </div>
           </div>
         )}
-
-        <p className="demo-note">
-          Content placeholder: replace illustrative copy and pending
-          details with mall-approved information before launch.
-        </p>
 
       </section>
     </main>

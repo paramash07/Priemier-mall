@@ -31,7 +31,7 @@ export default function Header() {
     <header className="site-header">
 
       <div className="topline">
-        <span>SHOP · DINE · DISCOVER · ENJOY</span>
+        <span>Kumbakonam, Tamil Nadu</span>
 
         <a href={mall.mapUrl} target="_blank" rel="noreferrer">
           Find us in Kumbakonam <ArrowUpRight size={13} />
@@ -46,12 +46,7 @@ export default function Header() {
           onClick={closeMenu}
           aria-label={`${mall.name} home`}
         >
-          {logoFailed ? (
-            <span className="brand-fallback">
-              <b>PREMIER</b>
-              <small>KUMBAKONAM MALL</small>
-            </span>
-          ) : (
+          {!logoFailed && (
             <img
               className="brand-logo"
               src={mall.logo}
@@ -61,6 +56,10 @@ export default function Header() {
               onError={() => setLogoFailed(true)}
             />
           )}
+          <span className="brand-wordmark" aria-hidden="true">
+            <b>Premier Mall</b>
+            <small>Kumbakonam</small>
+          </span>
         </Link>
 
         <button

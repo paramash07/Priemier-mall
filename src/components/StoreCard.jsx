@@ -1,50 +1,35 @@
 
-import { ArrowUpRight, MapPin, Store } from 'lucide-react'
+import { MapPin } from 'lucide-react'
+import { pendingFloor } from '../data/mallData'
 
-export default function StoreCard({ store }) {
+export default function StoreCard({ store, showCategory = true }) {
+  const floor = store.floor && store.floor !== pendingFloor
+    ? store.floor
+    : 'Floor details to be confirmed'
+
   return (
     <article className="store-card">
-
-      {/* Store visual */}
-      <div className={`store-art ${store.color || 'blue'}`}>
+      <div className="store-art">
         {store.image ? (
-          <img src={store.image} alt={store.name} loading="lazy" />
+          <img src={store.image} alt={`${store.name} logo`} loading="lazy" decoding="async" />
         ) : (
-          <div className="store-art-placeholder">
-            <Store size={34} />
-            <span>{store.initials || 'STORE'}</span>
-          </div>
+          <span className="store-art-placeholder" aria-hidden="true">
+            {store.name}
+          </span>
         )}
-
-        <small>{store.tag || store.category || 'Mall store'}</small>
       </div>
 
-      {/* Store information */}
       <div className="store-info">
-
         <div>
-          <span className="mini-label">
-            {store.category || 'Store'}
-          </span>
-
+          {showCategory && <span className="mini-label">{store.category}</span>}
           <h3>{store.name}</h3>
-
-          <p>
-            {store.description || 'More information coming soon.'}
-          </p>
+          {store.description && <p>{store.description}</p>}
         </div>
 
         <div className="store-bottom">
-
-          <span>
-            <MapPin size={14} />
-            {store.floor || 'Floor details coming soon'}
-          </span>
-
-          <ArrowUpRight size={18} />
-
+          <MapPin size={14} aria-hidden="true" />
+          <span>{floor}</span>
         </div>
-
       </div>
     </article>
   )
