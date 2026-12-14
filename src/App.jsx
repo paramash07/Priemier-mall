@@ -8,6 +8,7 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import Directory from './pages/Directory'
 import Entertainment from './pages/Entertainment'
+import MallMap from './pages/MallMap'
 import MallServices from './pages/MallServices'
 import Offers from './pages/Offers'
 import VisitorGuide from './pages/VisitorGuide'
@@ -98,7 +99,7 @@ export default function App() {
         <Route path="/mall-services" element={<MallServices />} />
         <Route path="/offers" element={<Offers />} />
         <Route path="/visitor-guide" element={<VisitorGuide />} />
-        <Route path="/mall-map" element={<InfoPage type="mall-map" />} />
+        <Route path="/mall-map" element={<MallMap />} />
         <Route path="/about" element={<InfoPage type="about" />} />
         <Route path="/contact" element={<InfoPage type="contact" />} />
         <Route path="*" element={<NotFound />} />

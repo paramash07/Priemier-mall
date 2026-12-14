@@ -425,3 +425,53 @@ test('Offers – hero, empty offers & events states, discovery links, SEO and re
   expect.soft(layout, 'No horizontal overflow, clipping, or overlap on Offers').toEqual([])
   expect.soft(accessibility, 'Offers meets basic accessibility checks').toEqual([])
 })
+
+test('Mall Map – hero, floor-plan notice, store finder search/filters, empty state and responsive audit', async ({ page, audit }, testInfo) => {
+  const main = await openPage(page, '/mall-map', 'Explore the Mall')
+  await page.evaluate(() => document.fonts.ready.then(() => true))
+
+  await expect(page).toHaveTitle('Mall Map | Kumbakonam Premier Mall')
+  await expect(main.getByRole('heading', { name: 'Official floor plan coming soon' })).toBeVisible()
+  await expect(main.getByText("We're preparing the approved mall directory map. Please check back soon.")).toBeVisible()
+
+  const cards = main.locator('.mm-finder-card')
+  await expect(cards).toHaveCount(19)
+  await expect(main.getByRole('status')).toHaveText('19 results')
+
+  const kfcCard = main.locator('.mm-finder-card').filter({ has: page.getByRole('heading', { name: 'KFC', exact: true }) })
+  await expect(kfcCard.getByText('Fourth Floor', { exact: true })).toBeVisible()
+
+  const chickingCard = main.locator('.mm-finder-card').filter({ has: page.getByRole('heading', { name: 'ChicKing', exact: true }) })
+  await expect(chickingCard.getByText('Floor details coming soon', { exact: true })).toBeVisible()
+
+  const group = main.getByRole('group', { name: 'Mall map categories' })
+  await expect(group.getByRole('button')).toHaveText(['All', 'Clothing', 'Electronics', 'Accessories', 'Food & Drink'])
+
+  await group.getByRole('button', { name: 'Electronics', exact: true }).click()
+  await expect(main.locator('.mm-finder-card h3')).toHaveText(['iPlanet', 'Reliance Digital'])
+
+  const search = main.getByRole('searchbox', { name: 'Search mall map directory' })
+  await search.fill('iplanet')
+  await expect(main.locator('.mm-finder-card h3')).toHaveText(['iPlanet'])
+
+  await search.fill('no matching store')
+  await expect(main.getByRole('heading', { name: 'No matching stores or dining found' })).toBeVisible()
+  await expect(main.getByRole('status')).toHaveText('0 results')
+
+  await main.getByRole('button', { name: 'Show all listings' }).click()
+  await expect(cards).toHaveCount(19)
+
+  const broken = await auditImages(page, audit)
+  const layout = await auditLayout(page, audit, 'src/pages/MallMap.jsx:1')
+  const accessibility = await auditAccessibility(page, audit, 'src/pages/MallMap.jsx:1')
+
+  const device = { 'desktop-1440': 'desktop', 'mobile-390': 'mobile' }[testInfo.project.name]
+  if (device) {
+    const path = join(testInfo.config.metadata.qaOutput, 'screenshots', `mall-map-${device}.png`)
+    await page.screenshot({ path, fullPage: true, animations: 'disabled' })
+  }
+
+  expect.soft(broken, 'All Mall Map images decode').toEqual([])
+  expect.soft(layout, 'No horizontal overflow, clipping, or overlap on Mall Map').toEqual([])
+  expect.soft(accessibility, 'Mall Map meets basic accessibility checks').toEqual([])
+})
