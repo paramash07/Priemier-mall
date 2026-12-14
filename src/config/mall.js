@@ -56,4 +56,35 @@ export const mall = {
   ],
 
   logo: "/assets/premier-mall-logo.png",
+
+  cinema: {
+    name: "VETRI E-SQUARE",
+    // Switch activeProvider between verified providers: "district", "ticketnew", or "bookmyshow"
+    activeProvider: "district",
+    providers: {
+      district: {
+        platform: "District",
+        url: "https://www.district.in/movies/vetri-e-square-kumbakonam-CD1102612",
+        verified: true
+      },
+      ticketnew: {
+        platform: "TicketNew",
+        url: "https://ticketnew.com/movies/kumbakonam/vetri-e-square-kumbakonam-c/1102612",
+        verified: true
+      },
+      bookmyshow: {
+        platform: "BookMyShow",
+        url: "",
+        verified: false
+      }
+    }
+  }
 };
+
+export function getCinemaBooking(cinema = mall.cinema) {
+  const provider = cinema?.providers?.[cinema.activeProvider];
+  if (!provider || !provider.verified || !provider.url) {
+    return null;
+  }
+  return provider;
+}

@@ -38,26 +38,43 @@ export default function Directory({ diningOnly = false }) {
     <main className="page-main directory-page">
 
       <section className="page-hero compact directory-hero">
-        <div className="container">
+        <div className="container directory-hero-grid">
+          <div className="directory-hero-copy">
+            <span className="eyebrow light">
+              {diningOnly ? 'DINING' : 'STORES'}
+            </span>
 
-          <span className="eyebrow light">
-            {diningOnly ? 'DINING' : 'STORES'}
-          </span>
+            <h1>
+              {diningOnly
+                ? 'Good things are on the menu.'
+                : 'Find your kind of store.'
+              }
+            </h1>
 
-          <h1>
-            {diningOnly
-              ? 'Good things are on the menu.'
-              : 'Find your kind of store.'
-            }
-          </h1>
+            <p>
+              {diningOnly
+                ? 'Discover the food and drink destinations at Kumbakonam Premier Mall.'
+                : 'From everyday essentials to little treats, explore places to shop and discover.'
+              }
+            </p>
 
-          <p>
-            {diningOnly
-              ? 'Discover the food and drink destinations at Kumbakonam Premier Mall.'
-              : 'From everyday essentials to little treats, explore places to shop and discover.'
-            }
-          </p>
+            <span className="directory-hero-count">
+              {tenants.length} {diningOnly ? 'Dining Destinations' : 'Confirmed Stores'}
+            </span>
+          </div>
 
+          <figure className="directory-hero-visual">
+            <img
+              src={diningOnly ? '/assets/directory/dining-hero.webp' : '/assets/directory/stores-hero.webp'}
+              alt={
+                diningOnly
+                  ? 'Illustrative contemporary restaurant dining interior'
+                  : 'Illustrative fashion and lifestyle retail boutique interior'
+              }
+              fetchpriority="high"
+            />
+            <figcaption>Illustrative image</figcaption>
+          </figure>
         </div>
       </section>
 

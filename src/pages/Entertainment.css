@@ -192,12 +192,30 @@
   line-height: 1.65;
 }
 
+.entertainment-cinema-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.entertainment-booking-pending {
+  margin: 0 !important;
+  padding: 11px 14px;
+  border: 1px solid #f2cf8855;
+  border-radius: 8px;
+  background: #ffffff10;
+  color: var(--entertainment-gold) !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .entertainment-cinema-details summary {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
   gap: 10px;
-  padding: 8px 13px;
+  padding: 8px 14px;
   border: 1px solid #ffd28a8c;
   border-radius: 8px;
   color: var(--entertainment-gold);

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 
 import { foodCategory, retailStores, stores } from '../data/mallData'
+import { mallServices } from '../data/servicesData'
 import { mall } from '../config/mall'
 import SectionHeading from '../components/SectionHeading'
 import StoreCard from '../components/StoreCard'
@@ -415,6 +416,44 @@ export default function Home() {
             <ArrowUpRight size={18} />
           </Link>
 
+        </div>
+      </section>
+
+
+      {/* MALL SERVICES & EXPERIENCES PREVIEW */}
+
+      <section className="section soft-section home-services" aria-labelledby="home-services-heading">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Mall Services & Experiences"
+            title="Designed around your visit."
+            action={
+              <Link className="text-link" to="/mall-services">
+                Explore All Services
+                <ArrowUpRight size={17} />
+              </Link>
+            }
+          />
+
+          <div className="services-preview-grid" id="home-services-heading">
+            {mallServices.filter(item => item.homePreview).map(service => {
+              const Icon = service.icon
+              return (
+                <article className="service-preview-card" key={service.id}>
+                  <div className="service-preview-top">
+                    <span className="service-preview-icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                    <span className={`service-preview-status status-${service.tone}`}>
+                      {service.status}
+                    </span>
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </article>
+              )
+            })}
+          </div>
         </div>
       </section>
 

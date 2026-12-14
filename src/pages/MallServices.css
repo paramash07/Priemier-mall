@@ -1,0 +1,276 @@
+.mall-services-page {
+  --ms-shadow: 0 2px 10px #231a160a;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.ms-hero {
+  background: var(--navy);
+  color: #fff;
+  padding-block: clamp(28px, 4vw, 52px);
+}
+
+.ms-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(20px, 3.5vw, 44px);
+  align-items: center;
+}
+
+.ms-eyebrow {
+  color: var(--gold-light);
+}
+
+.ms-hero h1 {
+  font: 400 clamp(36px, 4.6vw, 58px)/1.04 var(--display-font);
+  letter-spacing: -.042em;
+  margin: 10px 0 12px;
+}
+
+.ms-hero-lead {
+  max-width: 520px;
+  color: #e4ddd3;
+  font-size: clamp(15px, 1.35vw, 17px);
+  line-height: 1.62;
+  margin: 0;
+}
+
+.ms-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ms-btn-gold {
+  background: var(--gold-light);
+  color: var(--navy);
+}
+
+.ms-btn-gold:hover {
+  background: #f8e4b5;
+}
+
+.ms-hero-actions .btn-glass:hover {
+  background: #ffffff24;
+}
+
+.ms-hero-actions a:focus-visible {
+  outline-color: var(--gold-light);
+}
+
+.ms-hero-visual {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid #ffffff20;
+  aspect-ratio: 16 / 10;
+  background: var(--navy-soft);
+}
+
+.ms-hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ms-hero-visual figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #231a16e5;
+  color: #fff;
+  font-size: 10px;
+}
+
+/* =========================================
+   SERVICE CARDS
+========================================= */
+
+.ms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ms-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--ms-shadow);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.ms-card:hover {
+  border-color: #d6c8ad;
+  box-shadow: 0 8px 22px #231a1610;
+}
+
+.ms-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ms-icon-badge {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ms-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ms-status-available {
+  background: #e7f3eb;
+  color: #1c5b34;
+}
+
+.ms-status-pending {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.ms-status-info {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ms-status-feature {
+  background: var(--navy);
+  color: var(--gold-light);
+}
+
+.ms-card h3 {
+  margin: 0 0 8px;
+  font: 800 18px/1.25 Manrope, sans-serif;
+  color: var(--navy);
+}
+
+.ms-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ms-card-actions {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.ms-booking-btn {
+  min-height: 42px;
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+.ms-pending-note {
+  font-size: 12px !important;
+  font-weight: 700;
+  color: var(--accent) !important;
+}
+
+/* =========================================
+   QUICK DISCOVERY
+========================================= */
+
+.ms-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ms-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--navy);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.ms-quick-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ms-quick-card b {
+  font: 700 14px/1.3 Manrope, sans-serif;
+}
+
+.ms-quick-card > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.ms-quick-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--accent);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 960px) {
+  .ms-grid,
+  .ms-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .ms-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .ms-grid,
+  .ms-quick-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ms-hero-actions .btn {
+    flex: 1 1 auto;
+  }
+}

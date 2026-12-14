@@ -112,6 +112,8 @@ test('Home – hero, discovery cards, directory previews and search point to the
   await page.goBack()
   await follow(page, hero.getByRole('link', { name: 'Plan your visit' }), '/visitor-guide')
   await page.goBack()
+  await follow(page, main.getByRole('link', { name: 'Explore All Services' }), '/mall-services')
+  await page.goBack()
 
   const search = main.getByRole('searchbox', { name: 'Search mall directory' })
   await search.fill('Subway')
@@ -226,6 +228,10 @@ test('Dining – normalized searches, empty state, and clear/reset restore resul
 test('Entertainment – cinema, concept notices, section jumps and Visitor Guide work', async ({ page }) => {
   const main = await openPage(page, '/experiences', pages[3].heading)
   await expect(main.getByRole('heading', { name: 'VETRI E-SQUARE' })).toBeVisible()
+  const bookTickets = main.getByRole('link', { name: 'Book Movie Tickets' })
+  await expect(bookTickets).toHaveAttribute('href', 'https://www.district.in/movies/vetri-e-square-kumbakonam-CD1102612')
+  await expect(bookTickets).toHaveAttribute('target', '_blank')
+  await expect(bookTickets).toHaveAttribute('rel', /noopener/)
   const sections = [
     ['Cinema', 'cinema', 'VETRI E-SQUARE'],
     ['Kids play', 'kids-play', 'Kids Play Zone'],
@@ -338,4 +344,47 @@ test('Visitor Guide – hero, location, contacts, social, parking, hours, layout
   expect.soft(broken, 'All Visitor Guide images decode').toEqual([])
   expect.soft(layout, 'No horizontal overflow, clipping, or overlap on Visitor Guide').toEqual([])
   expect.soft(accessibility, 'Visitor Guide meets basic accessibility checks').toEqual([])
+})
+
+test('Mall Services – hero, 6 service cards, cinema booking, quick discovery and responsive audit', async ({ page, audit }, testInfo) => {
+  const main = await openPage(page, '/mall-services', 'More to Experience')
+  await page.evaluate(() => document.fonts.ready.then(() => true))
+
+  for (const title of ['Guest Assistance', 'Parking Facilities', 'Accessibility', 'Family Visits', 'Cinema & Entertainment', 'Dining & Refreshments']) {
+    await expect(main.getByRole('heading', { name: title, exact: true })).toBeVisible()
+  }
+
+  const bookTickets = main.getByRole('link', { name: 'Book Movie Tickets' })
+  await expect(bookTickets).toHaveAttribute('href', 'https://www.district.in/movies/vetri-e-square-kumbakonam-CD1102612')
+  await expect(bookTickets).toHaveAttribute('target', '_blank')
+  await expect(bookTickets).toHaveAttribute('rel', /noopener/)
+
+  const quick = main.getByRole('navigation', { name: 'Quick discovery' })
+  for (const [label, path] of [
+    ['Explore Stores', '/stores'],
+    ['Discover Dining', '/dining'],
+    ['Entertainment', '/experiences'],
+    ['Plan Your Visit', '/visitor-guide'],
+    ['Contact the Mall', '/contact']
+  ]) {
+    await expect(quick.getByRole('link', { name: label })).toHaveAttribute('href', path)
+  }
+  const directions = quick.getByRole('link', { name: 'Get Directions' })
+  await expect(directions).toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=Kumbakonam+Premier+Mall')
+  await expect(directions).toHaveAttribute('target', '_blank')
+  await expect(directions).toHaveAttribute('rel', /noopener/)
+
+  const broken = await auditImages(page, audit)
+  const layout = await auditLayout(page, audit, 'src/pages/MallServices.jsx:1')
+  const accessibility = await auditAccessibility(page, audit, 'src/pages/MallServices.jsx:1')
+
+  const device = { 'desktop-1440': 'desktop', 'mobile-390': 'mobile' }[testInfo.project.name]
+  if (device) {
+    const path = join(testInfo.config.metadata.qaOutput, 'screenshots', `mall-services-${device}.png`)
+    await page.screenshot({ path, fullPage: true, animations: 'disabled' })
+  }
+
+  expect.soft(broken, 'All Mall Services images decode').toEqual([])
+  expect.soft(layout, 'No horizontal overflow, clipping, or overlap on Mall Services').toEqual([])
+  expect.soft(accessibility, 'Mall Services meets basic accessibility checks').toEqual([])
 })

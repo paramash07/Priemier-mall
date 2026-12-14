@@ -14,9 +14,11 @@ import {
   PartyPopper,
   Puzzle,
   Target,
+  Ticket,
   Trophy,
   UsersRound
 } from 'lucide-react'
+import { getCinemaBooking, mall } from '../config/mall'
 import './Entertainment.css'
 
 const imageRoot = '/assets/entertainment'
@@ -89,6 +91,7 @@ function ConceptCards({ items }) {
 
 export default function Entertainment() {
   const reduceMotion = useReducedMotion()
+  const cinemaBooking = getCinemaBooking()
 
   return (
     <main className="entertainment-page">
@@ -134,15 +137,39 @@ export default function Entertainment() {
         <div className="entertainment-cinema">
           <div className="entertainment-cinema-copy">
             <span className="entertainment-icon"><Clapperboard size={24} aria-hidden="true" /></span>
-            <h2 id="cinema-title">VETRI E-SQUARE</h2>
+            <h2 id="cinema-title">{mall.cinema.name}</h2>
             <p>Settle in for a big-screen story. A movie at Vetri E-Square is a chance to slow down and share the experience with friends or family.</p>
-            <details className="entertainment-cinema-details">
-              <summary>Discover Cinema <ChevronDown size={17} aria-hidden="true" /></summary>
-              <div>
-                <p>Check with mall management for branch-specific cinema and booking details before you visit.</p>
-                <Link to="/visitor-guide">Visitor Guide <ArrowUpRight size={15} aria-hidden="true" /></Link>
-              </div>
-            </details>
+
+            <div className="entertainment-cinema-actions">
+              {cinemaBooking ? (
+                <a
+                  className="btn entertainment-gold-button"
+                  href={cinemaBooking.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Ticket size={18} aria-hidden="true" />
+                  Book Movie Tickets
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              ) : (
+                <p className="entertainment-booking-pending">
+                  Online booking details will be available soon.
+                </p>
+              )}
+
+              <details className="entertainment-cinema-details">
+                <summary>Discover Cinema <ChevronDown size={17} aria-hidden="true" /></summary>
+                <div>
+                  <p>
+                    {cinemaBooking
+                      ? `Online ticket booking opens via ${cinemaBooking.platform} in a new tab. Check with mall management for branch-specific cinema details.`
+                      : 'Check with mall management for branch-specific cinema and booking details before you visit.'}
+                  </p>
+                  <Link to="/visitor-guide">Visitor Guide <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                </div>
+              </details>
+            </div>
           </div>
           <ExperiencePhoto
             file="cinema.webp"
