@@ -62,8 +62,8 @@
 
 .entertainment-hero h1 {
   margin: 0;
-  font: 400 var(--display-large)/.92 var(--display-font);
-  letter-spacing: -.025em;
+  font: var(--display-weight) var(--display-large)/var(--display-leading) var(--display-font);
+  letter-spacing: var(--display-tracking);
   text-wrap: balance;
 }
 
@@ -78,6 +78,7 @@
   color: #e4e9f5;
   font-size: clamp(15px, 1.55vw, 18px);
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .entertainment-page .entertainment-gold-button {
@@ -126,7 +127,7 @@
   border-radius: 9px;
   color: var(--navy);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .entertainment-jump-nav a:hover {
@@ -178,8 +179,8 @@
 .entertainment-heading h2,
 .entertainment-visit h2 {
   margin: 0;
-  font: 400 var(--display-section)/.96 var(--display-font);
-  letter-spacing: -.02em;
+  font: var(--display-weight) var(--display-section)/var(--section-leading) var(--display-font);
+  letter-spacing: var(--display-tracking);
 }
 
 .entertainment-cinema h2 {
@@ -220,7 +221,7 @@
   border-radius: 8px;
   color: var(--entertainment-gold);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   list-style: none;
   cursor: pointer;
 }
@@ -345,14 +346,14 @@
 
 .entertainment-concept h3 {
   margin-bottom: 5px;
-  font: 400 clamp(23px, 2.5vw, 34px)/1.05 var(--display-font);
-  letter-spacing: -.025em;
+  font: var(--display-weight) clamp(19px, 2vw, 28px)/1.17 var(--display-font);
+  letter-spacing: var(--display-tracking);
 }
 
 .entertainment-concept p {
   color: var(--entertainment-muted);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: var(--body-leading);
 }
 
 .entertainment-kids .entertainment-concept:nth-child(2) .entertainment-icon {
@@ -481,7 +482,7 @@
   }
 
   .entertainment-hero h1 {
-    font-size: clamp(48px, 11vw, 67px);
+    font-size: clamp(33px, 9.3vw, 45px);
   }
 
   .entertainment-jump-nav {

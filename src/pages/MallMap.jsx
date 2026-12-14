@@ -15,13 +15,10 @@ import {
 
 import { categories, foodCategory, pendingFloor, stores } from '../data/mallData'
 import SectionHeading from '../components/SectionHeading'
+import { normalizeDirectorySearch } from '../utils/directorySearch'
 import './MallMap.css'
 
 const filterCategories = [...categories, foodCategory]
-
-function normalizeSearch(value) {
-  return value.toLowerCase().replace(/[’'.!]/g, '').trim()
-}
 
 export default function MallMap() {
   const [category, setCategory] = useState('All')
@@ -29,13 +26,13 @@ export default function MallMap() {
   const searchRef = useRef(null)
   const reduceMotion = useReducedMotion()
 
-  const search = normalizeSearch(query)
+  const search = normalizeDirectorySearch(query)
   const hasFilters = Boolean(query) || category !== 'All'
 
   const filteredStores = stores.filter(store =>
     (category === 'All' || store.category === category) &&
     [store.name, store.category, store.floor].some(value =>
-      normalizeSearch(value ?? '').includes(search)
+      normalizeDirectorySearch(value).includes(search)
     )
   )
 

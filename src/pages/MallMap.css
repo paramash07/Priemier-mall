@@ -24,7 +24,7 @@
 }
 
 .mm-hero h1 {
-  font: 400 var(--display-large)/.9 var(--display-font);
+  font: var(--display-weight) var(--display-large)/var(--display-leading) var(--display-font);
   margin: 8px 0 10px;
 }
 
@@ -80,7 +80,7 @@
 
 .mm-hero-panel strong {
   display: block;
-  font: 400 clamp(56px, 7vw, 100px)/.9 var(--display-font);
+  font: var(--display-weight) clamp(48px, 6vw, 86px)/1 var(--display-font);
   color: var(--paper);
 }
 
@@ -121,7 +121,7 @@
 
 .mm-map-placeholder h3 {
   margin: 0 0 8px;
-  font: 800 20px/1.25 Manrope, sans-serif;
+  font: 700 20px/1.25 var(--body-font);
   color: var(--navy);
 }
 
@@ -218,7 +218,7 @@
 .mm-category-tag {
   grid-area: category;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: .04em;
   color: var(--accent);
 }
@@ -244,7 +244,7 @@
 .mm-finder-card h3 {
   grid-area: name;
   margin: 0;
-  font: 400 clamp(22px, 2.3vw, 32px)/1 var(--display-font);
+  font: var(--display-weight) clamp(19px, 1.8vw, 26px)/1.16 var(--display-font);
   color: var(--navy);
 }
 
@@ -319,7 +319,7 @@
 
 .mm-discover-card h3 {
   margin: 0 0 3px;
-  font: 800 16px/1.25 Manrope, sans-serif;
+  font: 700 16px/1.25 var(--body-font);
   color: var(--navy);
 }
 

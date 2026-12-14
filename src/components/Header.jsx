@@ -37,7 +37,7 @@ export default function Header() {
           to="/"
           className="brand"
           onClick={closeMenu}
-          aria-label={`${mall.name} home`}
+          aria-label="Premier Mall Kumbakonam home"
         >
           {!logoFailed && (
             <img

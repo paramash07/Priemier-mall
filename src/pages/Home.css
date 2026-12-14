@@ -40,11 +40,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: clamp(24px, 6vw, 84px);
+  gap: clamp(20px, 3.2vw, 44px);
 }
 
 .home-chapter-copy h2 {
-  font: 400 var(--display-section)/.95 var(--display-font);
+  font: var(--display-weight) var(--display-section)/var(--section-leading) var(--display-font);
+  letter-spacing: var(--display-tracking);
   margin: 10px 0 14px;
   text-wrap: balance;
 }
@@ -52,7 +53,8 @@
 .home-chapter-copy p {
   max-width: 37ch;
   color: var(--muted);
-  line-height: 1.65;
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
 }
 
 .home-chapter-copy > .btn,
@@ -80,7 +82,7 @@
   gap: 10px 6px;
   min-width: 0;
   width: 100%;
-  min-height: 142px;
+  min-height: 122px;
   padding: var(--card-space);
   background: var(--surface);
   color: var(--navy);

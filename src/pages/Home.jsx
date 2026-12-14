@@ -20,6 +20,7 @@ import {
 import { diningStores, foodCategory, pendingFloor, retailStores, stores } from '../data/mallData'
 import { mallServices } from '../data/servicesData'
 import { getCinemaBooking, mall } from '../config/mall'
+import { normalizeDirectorySearch } from '../utils/directorySearch'
 import SectionHeading from '../components/SectionHeading'
 import StoreCard from '../components/StoreCard'
 import './Home.css'
@@ -81,7 +82,7 @@ function MallSearch() {
   }
 
   const matches = useMemo(() => {
-    const search = query.toLowerCase().trim()
+    const search = normalizeDirectorySearch(query)
 
     if (!search) return []
 
@@ -93,7 +94,7 @@ function MallSearch() {
           store.description,
           store.floor
         ].some(value =>
-          String(value || '').toLowerCase().includes(search)
+          normalizeDirectorySearch(value).includes(search)
         )
       )
       .slice(0, 4)

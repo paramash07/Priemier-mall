@@ -159,6 +159,14 @@ test('Home – hero, discovery cards, directory previews and search point to the
   await page.goBack()
 
   const search = main.getByRole('searchbox', { name: 'Search mall directory' })
+  await search.fill('McDonalds')
+  const mcdonalds = main.locator('.search-results').getByRole('link', { name: /McDonald's/ })
+  await expect(mcdonalds).toHaveAttribute('href', '/dining#store-mcdonalds')
+  await search.press('Tab')
+  await page.keyboard.press('Tab')
+  await expect(mcdonalds).toBeFocused()
+  await expect(mcdonalds).toHaveCSS('outline-offset', '-2px')
+
   await search.fill('Subway')
   await expect(main.locator('.search-results').getByRole('link', { name: /Subway/ })).toHaveAttribute('href', '/dining#store-subway')
   await search.fill('Adidas')
@@ -324,6 +332,7 @@ test('Entertainment – cinema, concept notices, section jumps and Visitor Guide
 
 test('Navigation – desktop or mobile menu, header/footer routes, back and forward', async ({ page }) => {
   await openPage(page, '/', pages[0].heading)
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Premier Mall Kumbakonam home' })).toHaveAttribute('href', '/')
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused()
   await page.keyboard.press('Enter')

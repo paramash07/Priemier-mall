@@ -4,10 +4,7 @@ import { ArrowDown, Search, X } from 'lucide-react'
 
 import { categories, diningStores, retailStores } from '../data/mallData'
 import StoreCard from '../components/StoreCard'
-
-function normalizeSearch(value) {
-  return value.toLowerCase().replace(/[’'.!]/g, '').trim()
-}
+import { normalizeDirectorySearch } from '../utils/directorySearch'
 
 export default function Directory({ diningOnly = false }) {
   const [category, setCategory] = useState('All')
@@ -15,12 +12,12 @@ export default function Directory({ diningOnly = false }) {
   const searchRef = useRef(null)
 
   const tenants = diningOnly ? diningStores : retailStores
-  const search = normalizeSearch(query)
+  const search = normalizeDirectorySearch(query)
   const hasFilters = Boolean(query) || category !== 'All'
   const list = tenants.filter(store =>
     (category === 'All' || store.category === category) &&
     [store.name, store.category, store.floor, store.description].some(value =>
-      normalizeSearch(value ?? '').includes(search)
+      normalizeDirectorySearch(value).includes(search)
     )
   )
 
