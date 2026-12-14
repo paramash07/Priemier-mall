@@ -65,14 +65,16 @@ export default function MallServices() {
         className="section container"
         id="services-list"
         aria-labelledby="ms-services-heading"
+        tabIndex={-1}
       >
         <SectionHeading
+          id="ms-services-heading"
           eyebrow="Visitor Services"
           title="Services & experiences at a glance."
           text="Confirmed visitor amenities, general guidance, and details currently awaiting confirmation from mall management."
         />
 
-        <div className="ms-grid" id="ms-services-heading">
+        <div className="ms-grid">
           {mallServices.map(service => {
             const Icon = service.icon
 
@@ -134,11 +136,12 @@ export default function MallServices() {
       <section className="section soft-section" aria-labelledby="ms-quick-heading">
         <div className="container">
           <SectionHeading
+            id="ms-quick-heading"
             eyebrow="Quick Discovery"
             title="Everything you need for your visit."
           />
 
-          <nav className="ms-quick-grid" id="ms-quick-heading" aria-label="Quick discovery">
+          <nav className="ms-quick-grid" aria-label="Quick discovery">
             {quickLinks.map(item => {
               const Icon = item.icon
               if (item.external) {

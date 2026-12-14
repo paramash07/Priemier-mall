@@ -23,7 +23,8 @@ const pages = [
   { slug: 'home', path: '/', heading: /Good days\s*start here\./, source: 'src/pages/Home.jsx:190' },
   { slug: 'stores', path: '/stores', heading: 'Find your kind of store.', source: 'src/pages/Directory.jsx:38' },
   { slug: 'dining', path: '/dining', heading: 'Good things are on the menu.', source: 'src/pages/Directory.jsx:38' },
-  { slug: 'entertainment', path: '/experiences', heading: "More Than Shopping. It's Entertainment.", source: 'src/pages/Entertainment.jsx:94' }
+  { slug: 'entertainment', path: '/experiences', heading: "More Than Shopping. It's Entertainment.", source: 'src/pages/Entertainment.jsx:94' },
+  { slug: 'contact', path: '/contact', heading: 'Get in touch.', source: 'src/pages/InfoPage.jsx' }
 ]
 
 async function openPage(page, path, heading) {
@@ -163,6 +164,22 @@ test('Home – hero, discovery cards, directory previews and search point to the
   await main.getByRole('button', { name: 'Clear search' }).click()
   await expect(search).toBeEmpty()
   await expect(search).toBeFocused()
+
+  const offersLink = main.getByRole('link', { name: 'Explore offers' })
+  await offersLink.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  await expect(offersLink).toBeFocused()
+  await expect(offersLink).toHaveCSS('outline-color', 'rgb(242, 207, 136)')
+
+  await page.reload()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
+  const revealWrappers = await main.locator('.motion-reveal').all()
+  expect(revealWrappers).toHaveLength(4)
+  for (const wrapper of revealWrappers) {
+    await expect(wrapper).toHaveCSS('opacity', '1')
+    await expect(wrapper).toHaveCSS('transform', 'none')
+  }
 })
 
 test('Stores – all nine listings have the expected category, floor, and local logo', async ({ page }) => {
@@ -299,8 +316,23 @@ test('Entertainment – cinema, concept notices, section jumps and Visitor Guide
 
 test('Navigation – desktop or mobile menu, header/footer routes, back and forward', async ({ page }) => {
   await openPage(page, '/', pages[0].heading)
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#main-content')).toBeFocused()
+
   const navigation = await openMenu(page, true)
+  const closeMenu = page.getByRole('button', { name: 'Close menu' })
+  if (await closeMenu.isVisible()) {
+    await page.keyboard.press('Tab')
+    await expect(navigation.getByRole('link', { name: 'Home', exact: true })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
+    await openMenu(page, true)
+  }
   await follow(page, navigation.getByRole('link', { name: 'Stores', exact: true }), '/stores')
+  await expect(page.locator('#main-content')).toBeFocused()
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Stores | Kumbakonam Premier Mall')
   await openMenu(page)
   await follow(page, navigation.getByRole('link', { name: 'Dining', exact: true }), '/dining')
   await page.goBack()
@@ -311,8 +343,8 @@ test('Navigation – desktop or mobile menu, header/footer routes, back and forw
   await expect(page.getByRole('heading', { name: pages[2].heading })).toBeVisible()
 
   for (const [name, path] of [
-    ['Experiences', '/experiences'], ['Offers', '/offers'], ['Visitor Guide', '/visitor-guide'],
-    ['Plan Your Visit', '/contact'], ['Home', '/']
+    ['Experiences', '/experiences'], ['Offers', '/offers'], ['Contact', '/contact'],
+    ['Plan Your Visit', '/visitor-guide'], ['Home', '/']
   ]) {
     await openMenu(page)
     await follow(page, navigation.getByRole('link', { name, exact: true }), path)
@@ -321,7 +353,7 @@ test('Navigation – desktop or mobile menu, header/footer routes, back and forw
   for (const [name, path] of [
     ['Stores', '/stores'], ['Dining', '/dining'], ['Experiences', '/experiences'],
     ['Offers & events', '/offers'], ['Visitor guide', '/visitor-guide'],
-    ['Mall map', '/mall-map'], ['Contact us', '/contact'], ['About the mall', '/about']
+    ['Mall services', '/mall-services'], ['Mall map', '/mall-map'], ['Contact us', '/contact'], ['About the mall', '/about']
   ]) {
     await follow(page, footer.getByRole('link', { name, exact: true }), path)
   }
@@ -436,10 +468,9 @@ test('Offers – hero, empty offers & events states, discovery links, SEO and re
 
   await expect(page).toHaveTitle('Offers & Events | Kumbakonam Premier Mall')
   await expect(main.getByRole('heading', { name: 'Latest Offers' })).toBeVisible()
-  await expect(main.getByRole('heading', { name: 'Something exciting is coming!' })).toBeVisible()
-  await expect(main.getByText("We're preparing our latest offers. Check back soon for updates from our stores.")).toBeVisible()
+  await expect(main.getByRole('heading', { name: 'No confirmed offers' })).toBeVisible()
   await expect(main.getByRole('heading', { name: "What's Happening" })).toBeVisible()
-  await expect(main.getByText('Stay tuned for upcoming events and experiences at Kumbakonam Premier Mall.')).toBeVisible()
+  await expect(main.getByRole('heading', { name: 'No confirmed events' })).toBeVisible()
 
   const discover = main.getByRole('navigation', { name: 'Explore mall sections' })
   for (const [label, path] of [
@@ -471,8 +502,7 @@ test('Mall Map – hero, floor-plan notice, store finder search/filters, empty s
   await page.evaluate(() => document.fonts.ready.then(() => true))
 
   await expect(page).toHaveTitle('Mall Map | Kumbakonam Premier Mall')
-  await expect(main.getByRole('heading', { name: 'Official floor plan coming soon' })).toBeVisible()
-  await expect(main.getByText("We're preparing the approved mall directory map. Please check back soon.")).toBeVisible()
+  await expect(main.getByRole('heading', { name: 'Floor plan awaiting approval' })).toBeVisible()
 
   const cards = main.locator('.mm-finder-card')
   await expect(cards).toHaveCount(19)
@@ -482,7 +512,7 @@ test('Mall Map – hero, floor-plan notice, store finder search/filters, empty s
   await expect(kfcCard.getByText('Fourth Floor', { exact: true })).toBeVisible()
 
   const chickingCard = main.locator('.mm-finder-card').filter({ has: page.getByRole('heading', { name: 'ChicKing', exact: true }) })
-  await expect(chickingCard.getByText('Floor details coming soon', { exact: true })).toBeVisible()
+  await expect(chickingCard.getByText('Floor details to be confirmed', { exact: true })).toBeVisible()
 
   const group = main.getByRole('group', { name: 'Mall map categories' })
   await expect(group.getByRole('button')).toHaveText(['All', 'Clothing', 'Electronics', 'Accessories', 'Food & Drink'])
@@ -514,4 +544,10 @@ test('Mall Map – hero, floor-plan notice, store finder search/filters, empty s
   expect.soft(broken, 'All Mall Map images decode').toEqual([])
   expect.soft(layout, 'No horizontal overflow, clipping, or overlap on Mall Map').toEqual([])
   expect.soft(accessibility, 'Mall Map meets basic accessibility checks').toEqual([])
+
+  await search.fill('fourth floor')
+  await expect(cards).toHaveCount(4)
+  await kfcCard.getByRole('link', { name: 'View KFC in Dining' }).click()
+  await expect(page).toHaveURL(/\/dining#store-kfc$/)
+  await expect(page.locator('#store-kfc')).toBeFocused()
 })

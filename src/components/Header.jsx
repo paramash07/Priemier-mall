@@ -10,7 +10,7 @@ const links = [
   ['Dining', '/dining'],
   ['Experiences', '/experiences'],
   ['Offers', '/offers'],
-  ['Visitor Guide', '/visitor-guide'],
+  ['Contact', '/contact'],
 ]
 
 export default function Header() {
@@ -18,12 +18,14 @@ export default function Header() {
   const [logoFailed, setLogoFailed] = useState(false)
   const toggleRef = useRef(null)
 
-  const closeMenu = () => setOpen(false)
+  function closeMenu() {
+    if (open) toggleRef.current?.focus()
+    setOpen(false)
+  }
 
   function handleMenuKeyDown(event) {
     if (event.key === 'Escape' && open) {
       closeMenu()
-      toggleRef.current?.focus()
     }
   }
 
@@ -62,7 +64,7 @@ export default function Header() {
           aria-controls="primary-navigation"
           onClick={() => setOpen(current => !current)}
         >
-          {open ? <X size={25} /> : <Menu size={25} />}
+          {open ? <X size={25} aria-hidden="true" /> : <Menu size={25} aria-hidden="true" />}
         </button>
 
         <nav
@@ -81,13 +83,13 @@ export default function Header() {
             </NavLink>
           ))}
 
-          <Link
-            to="/contact"
+          <NavLink
+            to="/visitor-guide"
             className="nav-cta"
             onClick={closeMenu}
           >
-            Plan Your Visit <ArrowUpRight size={16} />
-          </Link>
+            Plan Your Visit <ArrowUpRight size={16} aria-hidden="true" />
+          </NavLink>
         </nav>
 
       </div>

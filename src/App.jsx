@@ -1,6 +1,7 @@
 
-import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Link, Routes, Route, useLocation } from 'react-router-dom'
+import { getRouteMeta } from './config/routeMeta'
 
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -15,61 +16,31 @@ import Offers from './pages/Offers'
 import VisitorGuide from './pages/VisitorGuide'
 import InfoPage from './pages/InfoPage'
 
-const routeMeta = {
-  '/': {
-    title: 'Kumbakonam Premier Mall | Shop. Dine. Discover.',
-    description: 'Discover shopping, dining, entertainment, visitor services and experiences at Kumbakonam Premier Mall.'
-  },
-  '/stores': {
-    title: 'Stores | Kumbakonam Premier Mall',
-    description: 'Browse confirmed fashion, electronics and lifestyle stores at Kumbakonam Premier Mall.'
-  },
-  '/dining': {
-    title: 'Dining | Kumbakonam Premier Mall',
-    description: 'Explore food and drink destinations at Kumbakonam Premier Mall.'
-  },
-  '/experiences': {
-    title: 'Experiences & Entertainment | Kumbakonam Premier Mall',
-    description: 'Discover Vetri E-Square cinema and planned family entertainment experiences at Kumbakonam Premier Mall.'
-  },
-  '/mall-services': {
-    title: 'Mall Services & Experiences | Kumbakonam Premier Mall',
-    description: 'Explore visitor services, parking availability, cinema booking and quick discovery at Kumbakonam Premier Mall.'
-  },
-  '/visitor-guide': {
-    title: 'Visitor Guide | Kumbakonam Premier Mall',
-    description: 'Plan your visit with directions, indicative opening hours, parking availability and contact details.'
-  },
-  '/mall-map': {
-    title: 'Mall Map | Kumbakonam Premier Mall',
-    description: 'Check available floor information and browse the store and dining directories at Kumbakonam Premier Mall.'
-  },
-  '/offers': {
-    title: 'Offers & Events | Kumbakonam Premier Mall',
-    description: 'Discover upcoming shopping offers, special promotions and exciting happenings at Kumbakonam Premier Mall.'
-  },
-  '/about': {
-    title: 'About Us | Kumbakonam Premier Mall',
-    description: 'Get to know Kumbakonam Premier Mall in Tamil Nadu. Explore shops, dining, Vetri E-Square cinema and visitor information for your next visit.'
-  },
-  '/contact': {
-    title: 'Contact Us | Kumbakonam Premier Mall',
-    description: 'Get in touch with Kumbakonam Premier Mall for general and leasing enquiries.'
-  }
-}
-
 function ScrollToTop() {
   const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    const meta = routeMeta[pathname] || {
-      title: 'Page Not Found | Kumbakonam Premier Mall',
-      description: 'Kumbakonam Premier Mall in Tamil Nadu.'
+    const section = document.getElementById(window.location.hash.slice(1))
+    if (section) {
+      section.scrollIntoView({ behavior: 'instant' })
+      section.focus({ preventScroll: true })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      if (previousPath.current !== pathname) {
+        document.getElementById('main-content')?.focus({ preventScroll: true })
+      }
     }
+    previousPath.current = pathname
+
+    const meta = getRouteMeta(pathname)
     document.title = meta.title
-    const descriptionTag = document.querySelector('meta[name="description"]')
-    if (descriptionTag) descriptionTag.setAttribute('content', meta.description)
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', meta.description)
+    }
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      document.querySelector(selector)?.setAttribute('content', meta.title)
+    }
   }, [pathname])
 
   return null
@@ -81,7 +52,7 @@ function NotFound() {
       <span className="eyebrow">404 · PAGE NOT FOUND</span>
       <h1>Looks like this page took a wrong turn.</h1>
       <p>The page you're looking for doesn't exist or may have moved.</p>
-      <a href="/" className="nav-cta">Back to Home</a>
+      <Link to="/" className="btn btn-primary">Back to Home</Link>
     </main>
   )
 }
@@ -90,21 +61,24 @@ export default function App() {
   return (
     <div className="app-shell">
       <ScrollToTop />
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Header />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/stores" element={<Directory key="stores" />} />
-        <Route path="/dining" element={<Directory key="dining" diningOnly />} />
-        <Route path="/experiences" element={<Entertainment />} />
-        <Route path="/mall-services" element={<MallServices />} />
-        <Route path="/offers" element={<Offers />} />
-        <Route path="/visitor-guide" element={<VisitorGuide />} />
-        <Route path="/mall-map" element={<MallMap />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<InfoPage type="contact" />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <div id="main-content" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/stores" element={<Directory key="stores" />} />
+          <Route path="/dining" element={<Directory key="dining" diningOnly />} />
+          <Route path="/experiences" element={<Entertainment />} />
+          <Route path="/mall-services" element={<MallServices />} />
+          <Route path="/offers" element={<Offers />} />
+          <Route path="/visitor-guide" element={<VisitorGuide />} />
+          <Route path="/mall-map" element={<MallMap />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<InfoPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
 
       <Footer />
     </div>

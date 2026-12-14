@@ -19,6 +19,7 @@ export const mall = {
   phone: "",
   email: "",
   openingHours: "",
+  contactNote: "Phone and email details are awaiting confirmation.",
 
   tentativeHours: {
     timing: "Approximately 11:00 AM – 10:00 PM",

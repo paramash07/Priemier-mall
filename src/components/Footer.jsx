@@ -40,10 +40,11 @@ export default function Footer() {
                   href={account.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={account.name}
+                  title={account.handle}
                 >
                   {Icon && <Icon size={16} aria-hidden="true" />}
                   <span>{account.name}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               )
             })}
@@ -63,6 +64,7 @@ export default function Footer() {
         <div>
           <h2>Plan your visit</h2>
           <Link to="/visitor-guide">Visitor guide</Link>
+          <Link to="/mall-services">Mall services</Link>
           <Link to="/mall-map">Mall map</Link>
           <Link to="/contact">Contact us</Link>
           <Link to="/about">About the mall</Link>
@@ -86,6 +88,8 @@ export default function Footer() {
             <Mail size={16} aria-hidden="true" />
             <a href={contact.emailHref}>{contact.email}</a>
           </p>
+
+          <p className="footer-contact-note">{mall.contactNote}</p>
 
           <p className="footer-hours">
             <Clock size={16} aria-hidden="true" />

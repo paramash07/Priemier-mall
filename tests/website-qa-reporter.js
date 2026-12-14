@@ -75,7 +75,7 @@ export default class WebsiteQAReporter {
       `- **Site**: ${this.projects[0]?.baseURL}`,
       `- **Browser**: ${this.projects[0]?.browser}`,
       '- **Viewports**: ' + this.projects.map(({ viewport }) => `${viewport.width} × ${viewport.height}`).join(', '),
-      '- **Scope**: Browser QA for Home, Stores, Dining, and Entertainment. Internal destinations linked from the header and footer were also opened.',
+      '- **Scope**: Browser QA for all ten public routes, with coverage for navigation, imagery, responsive layout and page-specific interactions.',
       `- **Reports**: [Playwright HTML report](${reportLink(join(this.htmlFolder, 'index.html'))}). Failure screenshots and traces are also available in that report.`,
       '',
       '## Severity summary',

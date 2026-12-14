@@ -83,6 +83,25 @@ img {
   color: var(--navy);
 }
 
+.skip-link {
+  position: absolute;
+  z-index: 30;
+  top: 10px;
+  inset-inline-start: var(--container-gutter);
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+#main-content:focus {
+  outline: none;
+}
+
 /* =========================================
    HEADER
 ========================================= */
@@ -159,6 +178,7 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   background: var(--navy);
   color: #fff;
   padding: 11px 14px;
@@ -170,6 +190,10 @@ img {
 
 .nav-cta:hover {
   background: var(--navy-soft);
+}
+
+.nav-cta.active {
+  box-shadow: inset 0 -3px var(--gold);
 }
 
 .mobile-toggle {
@@ -259,7 +283,7 @@ img {
 }
 
 .hero-kicker,
-.eyebrow {
+:where(.eyebrow) {
   display: inline-block;
   color: var(--accent);
   font-size: 10px;
@@ -866,6 +890,10 @@ img {
   flex-shrink: 0;
 }
 
+.offer-inner .btn:focus-visible {
+  outline-color: var(--gold-light);
+}
+
 /* =========================================
    HOME SERVICES PREVIEW
 ========================================= */
@@ -1091,7 +1119,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid #ffffff2b;
@@ -1157,6 +1185,11 @@ img {
 .footer-contact p a {
   color: #f6efe4;
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.footer-contact .footer-contact-note {
+  font-size: 12px;
 }
 
 .footer-hours strong {
@@ -1441,6 +1474,7 @@ img {
 }
 
 .directory-page .store-card {
+  scroll-margin-block: 20px;
   border-color: var(--line);
   box-shadow: 0 2px 8px #231a160a;
 }
@@ -1551,6 +1585,30 @@ img {
   line-height: 1.55;
   color: var(--muted);
   margin: 0;
+}
+
+.info-card p + p {
+  margin-top: 6px;
+}
+
+.info-contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.info-contact-links svg {
+  flex: none;
+}
+
+.info-contact-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .visitor-callout {
@@ -1713,6 +1771,7 @@ img {
   .nav-links > a:not(.nav-cta) {
     font-size: 14px;
     padding: 11px 0;
+    min-height: 44px;
     border-bottom: 1px solid var(--line);
   }
 
@@ -1944,6 +2003,11 @@ img {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *,

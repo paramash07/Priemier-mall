@@ -122,41 +122,6 @@
   box-shadow: var(--mm-shadow);
 }
 
-.mm-floor-bar {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
-}
-
-.mm-floor-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.mm-floor-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.mm-floor-pill-active {
-  background: var(--navy);
-  color: #fff;
-}
-
-.mm-floor-pill-pending {
-  background: #fff;
-  border: 1px solid var(--line);
-  color: var(--muted);
-}
-
 .mm-map-placeholder {
   text-align: center;
   padding: clamp(28px, 4vw, 44px) 20px;
@@ -274,8 +239,9 @@
 }
 
 .mm-card-link {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  flex: none;
   border-radius: 8px;
   display: grid;
   place-items: center;

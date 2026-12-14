@@ -2,13 +2,13 @@
 import { MapPin } from 'lucide-react'
 import { pendingFloor } from '../data/mallData'
 
-export default function StoreCard({ store, showCategory = true }) {
+export default function StoreCard({ store, showCategory = true, id }) {
   const floor = store.floor && store.floor !== pendingFloor
     ? store.floor
     : 'Floor details to be confirmed'
 
   return (
-    <article className="store-card">
+    <article id={id} tabIndex={id ? -1 : undefined} className="store-card">
       <div className="store-art">
         {store.image ? (
           <img src={store.image} alt={`${store.name} logo`} loading="lazy" decoding="async" />

@@ -130,7 +130,7 @@ export default function Directory({ diningOnly = false }) {
         {list.length > 0 ? (
           <div className="store-grid">
             {list.map(store => (
-              <StoreCard key={store.id} store={store} showCategory={!diningOnly} />
+              <StoreCard key={store.id} id={`store-${store.id}`} store={store} showCategory={!diningOnly} />
             ))}
           </div>
         ) : (

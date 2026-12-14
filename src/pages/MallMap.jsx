@@ -5,7 +5,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   Compass,
-  Layers,
   Map,
   MapPin,
   Search,
@@ -57,7 +56,7 @@ export default function MallMap() {
       <section className="mm-hero" aria-labelledby="mm-title">
         <div className="container mm-hero-grid">
           <motion.div
-            className="mm-hero-copy"
+            className="mm-hero-copy motion-reveal"
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.45, ease: 'easeOut' }}
@@ -103,30 +102,18 @@ export default function MallMap() {
       <section className="section soft-section" aria-labelledby="mm-floor-heading">
         <div className="container">
           <SectionHeading
-            eyebrow="Floor Directory"
-            title="Official Mall Map"
+            id="mm-floor-heading"
+            title="Official floor plan"
           />
 
-          <div className="mm-floor-shell" id="mm-floor-heading">
-            <div className="mm-floor-bar">
-              <div className="mm-floor-tabs" role="region" aria-label="Floor selector">
-                <span className="mm-floor-pill mm-floor-pill-active">
-                  <Layers size={15} aria-hidden="true" />
-                  All Directory Listings
-                </span>
-                <span className="mm-floor-pill mm-floor-pill-pending">
-                  Floor plans awaiting management approval
-                </span>
-              </div>
-            </div>
-
+          <div className="mm-floor-shell">
             <div className="mm-map-placeholder">
               <div className="mm-map-icon" aria-hidden="true">
                 <Map size={28} />
               </div>
-              <h3>Official floor plan coming soon</h3>
+              <h3>Floor plan awaiting approval</h3>
               <p>
-                We&apos;re preparing the approved mall directory map. Please check back soon.
+                Use the store finder for floor details that are available now.
               </p>
               <div className="mm-map-links">
                 <Link className="text-link" to="/stores">
@@ -149,14 +136,16 @@ export default function MallMap() {
         className="section container"
         id="store-finder"
         aria-labelledby="mm-finder-heading"
+        tabIndex={-1}
       >
         <SectionHeading
+          id="mm-finder-heading"
           eyebrow="Store Finder"
           title="Search stores & dining."
-          text="Filter by category or search by brand name. Confirmed floor details appear where available."
+          text="Filter by category or search by brand name or floor. Confirmed floor details appear where available."
         />
 
-        <div className="mm-finder-tools" id="mm-finder-heading">
+        <div className="mm-finder-tools">
           <div className="search-box mm-search" role="search" aria-label="Mall map store finder">
             <Search aria-hidden="true" />
             <input
@@ -170,7 +159,7 @@ export default function MallMap() {
                   clearSearch()
                 }
               }}
-              placeholder="Search stores or dining brands"
+              placeholder="Search by brand or floor"
               aria-label="Search mall map directory"
             />
             {query && (
@@ -204,14 +193,14 @@ export default function MallMap() {
           <div className="mm-finder-grid">
             {filteredStores.map(store => {
               const hasConfirmedFloor = store.floor && store.floor !== pendingFloor
-              const floorLabel = hasConfirmedFloor ? store.floor : 'Floor details coming soon'
+              const floorLabel = hasConfirmedFloor ? store.floor : 'Floor details to be confirmed'
               const destination = store.category === foodCategory ? '/dining' : '/stores'
 
               return (
                 <article className="mm-finder-card" key={store.id}>
                   <div className="mm-finder-top">
                     <span className="mm-category-tag">{store.category}</span>
-                    <Link to={destination} className="mm-card-link" aria-label={`View ${store.name} in ${store.category === foodCategory ? 'Dining' : 'Stores'}`}>
+                    <Link to={`${destination}#store-${store.id}`} className="mm-card-link" aria-label={`View ${store.name} in ${store.category === foodCategory ? 'Dining' : 'Stores'}`}>
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </Link>
                   </div>
@@ -232,7 +221,7 @@ export default function MallMap() {
               <Search size={24} aria-hidden="true" />
             </div>
             <h3>No matching stores or dining found</h3>
-            <p>Try another brand name or select a different category.</p>
+            <p>Try another brand or floor, or select a different category.</p>
             {hasFilters && (
               <button type="button" className="btn btn-primary" onClick={resetFinder}>
                 Show all listings
@@ -246,11 +235,12 @@ export default function MallMap() {
       <section className="section soft-section" aria-labelledby="mm-discover-heading">
         <div className="container">
           <SectionHeading
+            id="mm-discover-heading"
             eyebrow="Continue Exploring"
             title="Browse full directories & visitor info."
           />
 
-          <div className="mm-discover-grid" id="mm-discover-heading">
+          <div className="mm-discover-grid">
             <Link className="mm-discover-card" to="/stores">
               <span className="mm-discover-icon" aria-hidden="true">
                 <ShoppingBag size={20} />

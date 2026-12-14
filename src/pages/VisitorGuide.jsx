@@ -36,12 +36,12 @@ const faqs = [
   {
     question: 'How can visitors contact the mall?',
     answer:
-      'For General Inquiries or Leasing Inquiries, you can call +91 12345 67890 or email info@mallpremier.com. Please check back for any revised official contact updates.'
+      'Phone and email details for general and leasing inquiries are awaiting confirmation. Check the contact section for updates.'
   },
   {
     question: 'Where can visitors find the mall floor layout?',
     answer:
-      'Mall directory and floor layout details will be updated soon. In the meantime, you can browse confirmed tenant listings and available floor labels on the Stores and Dining pages.'
+      'The official floor plan is awaiting approval. You can browse confirmed tenant listings and available floor labels on the Stores and Dining pages.'
   }
 ]
 
@@ -111,8 +111,9 @@ export default function VisitorGuide() {
       </section>
 
       {/* LOCATION & OPENING HOURS */}
-      <section className="section container" aria-labelledby="vg-location-heading">
+      <section className="section container" aria-labelledby="vg-arrival-heading">
         <SectionHeading
+          id="vg-arrival-heading"
           eyebrow="Location & Hours"
           title="Getting here and opening times."
         />
@@ -169,12 +170,13 @@ export default function VisitorGuide() {
       <section className="section soft-section" aria-labelledby="vg-facilities-heading">
         <div className="container">
           <SectionHeading
+            id="vg-facilities-heading"
             eyebrow="Facilities & Layout"
             title="Arrival and mall directory."
           />
 
           <div className="vg-primary-grid">
-            <article className="vg-card vg-parking-card" aria-labelledby="vg-facilities-heading">
+            <article className="vg-card vg-parking-card" aria-labelledby="vg-parking-heading">
               <div className="vg-card-top">
                 <span className="vg-icon-badge vg-icon-navy" aria-hidden="true">
                   <CircleParking size={21} />
@@ -182,7 +184,7 @@ export default function VisitorGuide() {
                 <span className="vg-tag">Visitor Facility</span>
               </div>
 
-              <h3 id="vg-facilities-heading">Convenient Parking</h3>
+              <h3 id="vg-parking-heading">Convenient Parking</h3>
               <p>
                 Parking facilities are available for mall visitors at Kumbakonam Premier Mall.
                 Additional parking details will be shared once confirmed by mall management.
@@ -220,10 +222,13 @@ export default function VisitorGuide() {
         className="section container"
         id="contact-inquiries"
         aria-labelledby="vg-contact-heading"
+        tabIndex={-1}
       >
         <SectionHeading
+          id="vg-contact-heading"
           eyebrow="Contact & Connect"
           title="Reach the mall team."
+          text={mall.contactNote}
         />
 
         <div className="vg-contact-grid">
@@ -258,7 +263,7 @@ export default function VisitorGuide() {
         <div className="vg-social-strip" aria-label="Social media">
           <div>
             <h3>Follow Kumbakonam Premier Mall</h3>
-            <p>Stay connected with mall updates on our official social channels.</p>
+            <p>Follow the mall on Instagram for updates.</p>
           </div>
 
           <div className="vg-social-actions">
@@ -286,11 +291,12 @@ export default function VisitorGuide() {
       <section className="section soft-section" aria-labelledby="vg-faq-heading">
         <div className="container">
           <SectionHeading
+            id="vg-faq-heading"
             eyebrow="Visitor Assistance"
             title="Frequently asked questions."
           />
 
-          <div className="vg-faq-list" id="vg-faq-heading">
+          <div className="vg-faq-list">
             {faqs.map(item => (
               <details className="vg-faq-item" key={item.question}>
                 <summary>

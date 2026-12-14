@@ -187,6 +187,7 @@ export default function Home() {
         <div className="hero-content">
 
           <motion.div
+            className="motion-reveal"
             initial={reduceMotion ? false : 'hidden'}
             animate="show"
             variants={fade}
@@ -303,6 +304,7 @@ export default function Home() {
             {experienceCards.map((card, index) => (
               <motion.div
                 key={card.key}
+                className="motion-reveal"
                 initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -401,12 +403,11 @@ export default function Home() {
 
           <div>
             <h2>
-              There's always more to discover.
+              Offers &amp; events
             </h2>
 
             <p>
-              Stay tuned for seasonal offers, special events
-              and exciting announcements.
+              Check for confirmed promotions and event updates from the mall.
             </p>
 
           </div>
@@ -425,6 +426,7 @@ export default function Home() {
       <section className="section soft-section home-services" aria-labelledby="home-services-heading">
         <div className="container">
           <SectionHeading
+            id="home-services-heading"
             eyebrow="Mall Services & Experiences"
             title="Designed around your visit."
             action={
@@ -435,7 +437,7 @@ export default function Home() {
             }
           />
 
-          <div className="services-preview-grid" id="home-services-heading">
+          <div className="services-preview-grid">
             {mallServices.filter(item => item.homePreview).map(service => {
               const Icon = service.icon
               return (
@@ -512,6 +514,7 @@ export default function Home() {
                 {' · '}
                 <a href={mall.inquiries.general.emailHref}>{mall.inquiries.general.email}</a>
               </small>
+              <small>{mall.contactNote}</small>
             </span>
           </div>
 

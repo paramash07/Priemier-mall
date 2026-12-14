@@ -102,7 +102,7 @@ export default function Entertainment() {
         </picture>
         <div className="container entertainment-hero-inner">
           <motion.div
-            className="entertainment-hero-copy"
+            className="entertainment-hero-copy motion-reveal"
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.5, ease: 'easeOut' }}

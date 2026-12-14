@@ -51,16 +51,15 @@ export default function Offers() {
       <section className="offers-hero" aria-labelledby="offers-title">
         <div className="container offers-hero-grid">
           <motion.div
-            className="offers-hero-copy"
+            className="offers-hero-copy motion-reveal"
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.45, ease: 'easeOut' }}
           >
-            <span className="eyebrow offers-eyebrow">Offers &amp; Events</span>
+            <span className="eyebrow offers-eyebrow">Mall announcements</span>
             <h1 id="offers-title">Offers &amp; Events</h1>
             <p className="offers-hero-lead">
-              Discover the latest shopping experiences, special promotions and exciting
-              happenings at Kumbakonam Premier Mall.
+              Check for confirmed promotions and events at Kumbakonam Premier Mall.
             </p>
             <div className="offers-hero-actions">
               <Link className="btn offers-btn-gold" to="/stores">
@@ -96,12 +95,13 @@ export default function Offers() {
       {/* LATEST OFFERS SECTION */}
       <section className="section container" aria-labelledby="latest-offers-heading">
         <SectionHeading
+          id="latest-offers-heading"
           eyebrow="Promotions"
           title="Latest Offers"
         />
 
         {confirmedOffers.length > 0 ? (
-          <div className="offers-grid" id="latest-offers-heading">
+          <div className="offers-grid">
             {confirmedOffers.map(offer => (
               <article className="offers-card" key={offer.id || offer.title}>
                 <div className="offers-card-top">
@@ -119,15 +119,13 @@ export default function Offers() {
             ))}
           </div>
         ) : (
-          <div className="offers-empty-card" id="latest-offers-heading">
+          <div className="offers-empty-card">
             <div className="offers-empty-icon" aria-hidden="true">
               <Tag size={24} />
             </div>
             <div className="offers-empty-copy">
-              <h3>Something exciting is coming!</h3>
-              <p>
-                We&apos;re preparing our latest offers. Check back soon for updates from our stores.
-              </p>
+              <h3>No confirmed offers</h3>
+              <p>Browse the store directory while you wait for new announcements.</p>
             </div>
             <Link className="btn btn-primary" to="/stores">
               Browse Stores <ArrowUpRight size={17} aria-hidden="true" />
@@ -140,12 +138,13 @@ export default function Offers() {
       <section className="section soft-section" aria-labelledby="whats-happening-heading">
         <div className="container">
           <SectionHeading
+            id="whats-happening-heading"
             eyebrow="Events & Gatherings"
             title="What's Happening"
           />
 
           {confirmedEvents.length > 0 ? (
-            <div className="offers-grid" id="whats-happening-heading">
+            <div className="offers-grid">
               {confirmedEvents.map(event => (
                 <article className="offers-card" key={event.id || event.title}>
                   <div className="offers-card-top">
@@ -163,15 +162,13 @@ export default function Offers() {
               ))}
             </div>
           ) : (
-            <div className="offers-empty-card offers-empty-events" id="whats-happening-heading">
+            <div className="offers-empty-card offers-empty-events">
               <div className="offers-empty-icon" aria-hidden="true">
                 <CalendarDays size={24} />
               </div>
               <div className="offers-empty-copy">
-                <h3>Events &amp; seasonal highlights</h3>
-                <p>
-                  Stay tuned for upcoming events and experiences at Kumbakonam Premier Mall.
-                </p>
+                <h3>No confirmed events</h3>
+                <p>Explore the cinema and see which entertainment concepts are planned.</p>
               </div>
               <Link className="text-link" to="/experiences">
                 Explore Experiences <ArrowUpRight size={16} aria-hidden="true" />
@@ -184,11 +181,12 @@ export default function Offers() {
       {/* DISCOVERY LINKS */}
       <section className="section container" aria-labelledby="offers-discover-heading">
         <SectionHeading
+          id="offers-discover-heading"
           eyebrow="Explore the Mall"
           title="More to discover while you're here."
         />
 
-        <nav className="offers-discover-grid" id="offers-discover-heading" aria-label="Explore mall sections">
+        <nav className="offers-discover-grid" aria-label="Explore mall sections">
           {discoveryLinks.map(item => {
             const Icon = item.icon
             return (
