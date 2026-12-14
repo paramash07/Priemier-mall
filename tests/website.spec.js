@@ -65,6 +65,46 @@ async function expectCardLogo(card, name, file) {
   await expect.poll(() => logo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
 }
 
+test('About – content, SEO, keyboard navigation, imagery and responsive audit', async ({ page, audit }, testInfo) => {
+  const main = await openPage(page, '/about', 'Welcome to Kumbakonam Premier Mall')
+  await expect(page).toHaveTitle('About Us | Kumbakonam Premier Mall')
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Vetri E-Square cinema and visitor information/)
+  await expect(main.getByRole('heading', { name: 'Our Story', level: 2 })).toBeVisible()
+  await expect(main.getByText('Illustrative image', { exact: true })).toHaveCount(2)
+  await page.evaluate(() => document.fonts.ready.then(() => true))
+
+  expect.soft(await auditImages(page, audit)).toEqual([])
+  expect.soft(await auditLayout(page, audit, 'src/pages/About.jsx')).toEqual([])
+  expect.soft(await auditAccessibility(page, audit, 'src/pages/About.jsx')).toEqual([])
+
+  if (['desktop-1440', 'mobile-390'].includes(testInfo.project.name)) {
+    const screenshot = testInfo.outputPath('about.png')
+    await page.screenshot({ path: screenshot, fullPage: true, animations: 'disabled' })
+    await testInfo.attach('about.png', { path: screenshot, contentType: 'image/png' })
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
+  await main.getByRole('link', { name: 'Explore the mall' }).press('Enter')
+  await expect(page).toHaveURL(/\/about#about-explore$/)
+  await expect(main.getByRole('heading', { name: 'Explore the mall' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(main.getByRole('link', { name: 'Browse stores' })).toBeFocused()
+
+  for (const [heading, label, path] of [
+    ['Shopping', 'Browse stores', '/stores'],
+    ['Dining', 'Explore dining', '/dining'],
+    ['Entertainment', 'See experiences', '/experiences'],
+    ['Visitor Services', 'View mall services', '/mall-services']
+  ]) {
+    const card = main.getByRole('article').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
+    await follow(page, card.getByRole('link', { name: label }), path)
+    await page.goBack()
+  }
+
+  await follow(page, main.getByRole('link', { name: 'Plan your visit' }), '/visitor-guide')
+})
+
 for (const route of pages) {
   test(`${route.slug} – page loads, images decode, and responsive layout is usable`, async ({ page, audit }, testInfo) => {
     const main = await openPage(page, route.path, route.heading)

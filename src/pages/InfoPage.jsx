@@ -53,17 +53,6 @@ const content = {
     ]
   },
 
-  about: {
-    eyebrow: 'About the mall',
-    title: 'A place to come together.',
-    text: 'Explore shopping, dining and entertainment at Kumbakonam Premier Mall in Tamil Nadu.',
-    cards: [
-      ['Shop', 'Discover a mix of stores and everyday finds.', '01'],
-      ['Dine', 'Make room for a relaxed food break.', '02'],
-      ['Enjoy', 'Create moments with friends and family.', '03']
-    ]
-  },
-
   contact: {
     eyebrow: 'Contact',
     title: 'Get in touch.',
@@ -77,7 +66,7 @@ const content = {
 }
 
 export default function InfoPage({ type }) {
-  const data = content[type] || content.about
+  const data = content[type]
   const icons = [MapPin, Sparkles, CalendarDays]
 
   return (

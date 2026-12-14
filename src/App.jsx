@@ -6,6 +6,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 
 import Home from './pages/Home'
+import About from './pages/About'
 import Directory from './pages/Directory'
 import Entertainment from './pages/Entertainment'
 import MallMap from './pages/MallMap'
@@ -48,8 +49,8 @@ const routeMeta = {
     description: 'Discover upcoming shopping offers, special promotions and exciting happenings at Kumbakonam Premier Mall.'
   },
   '/about': {
-    title: 'About | Kumbakonam Premier Mall',
-    description: 'Learn more about shopping, dining and entertainment at Kumbakonam Premier Mall in Tamil Nadu.'
+    title: 'About Us | Kumbakonam Premier Mall',
+    description: 'Get to know Kumbakonam Premier Mall in Tamil Nadu. Explore shops, dining, Vetri E-Square cinema and visitor information for your next visit.'
   },
   '/contact': {
     title: 'Contact Us | Kumbakonam Premier Mall',
@@ -100,7 +101,7 @@ export default function App() {
         <Route path="/offers" element={<Offers />} />
         <Route path="/visitor-guide" element={<VisitorGuide />} />
         <Route path="/mall-map" element={<MallMap />} />
-        <Route path="/about" element={<InfoPage type="about" />} />
+        <Route path="/about" element={<About />} />
         <Route path="/contact" element={<InfoPage type="contact" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
