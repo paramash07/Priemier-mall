@@ -281,6 +281,11 @@ test('Navigation – desktop or mobile menu, header/footer routes, back and forw
   }
   const directions = footer.getByRole('link', { name: 'Get Directions' })
   await expect(directions).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\//)
+  await expect(footer.locator('a[href="tel:+911234567890"]')).toBeVisible()
+  await expect(footer.locator('a[href="mailto:info@mallpremier.com"]')).toBeVisible()
+  await expect(footer.getByText('Approximately 11:00 AM – 10:00 PM')).toBeVisible()
+  await expect(footer.getByText('Timings are indicative and subject to confirmation.')).toBeVisible()
+  await expect(page.locator('.topline')).toHaveCount(0)
   await follow(page, footer.locator('.footer-brand-name'), '/')
 })
 
@@ -300,7 +305,7 @@ test('Visitor Guide – hero, location, contacts, social, parking, hours, layout
   await expect(main.getByRole('link', { name: 'Contact Us' })).toHaveAttribute('href', '#contact-inquiries')
   await expect(main.getByText('1/98, Sowdambika Nagar Road,', { exact: true })).toBeVisible()
   await expect(main.getByText('Approximately 11:00 AM – 10:00 PM', { exact: true })).toBeVisible()
-  await expect(main.getByText('Timings are indicative and subject to confirmation by mall management.')).toBeVisible()
+  await expect(main.getByText('Timings are indicative and subject to confirmation.')).toBeVisible()
   await expect(main.getByRole('heading', { name: 'Convenient Parking' })).toBeVisible()
   await expect(main.getByText('Mall directory and floor layout details will be updated soon.', { exact: true })).toBeVisible()
 

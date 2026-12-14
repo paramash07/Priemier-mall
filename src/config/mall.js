@@ -22,7 +22,7 @@ export const mall = {
 
   tentativeHours: {
     timing: "Approximately 11:00 AM – 10:00 PM",
-    disclaimer: "Timings are indicative and subject to confirmation by mall management."
+    disclaimer: "Timings are indicative and subject to confirmation."
   },
 
   inquiries: {

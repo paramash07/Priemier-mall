@@ -1,6 +1,6 @@
 .entertainment-page {
   --entertainment-ink: var(--navy);
-  --entertainment-night: #192a42;
+  --entertainment-night: var(--navy-soft);
   --entertainment-gold: var(--gold-light);
   --entertainment-muted: var(--muted);
 }
@@ -43,8 +43,8 @@
 .entertainment-hero::after {
   content: '';
   background:
-    linear-gradient(90deg, #101d32f8 0%, #101d32d6 36%, #101d3226 84%),
-    linear-gradient(0deg, #101d32a8, transparent 42%);
+    linear-gradient(90deg, #231a16f8 0%, #231a16d6 36%, #231a1626 84%),
+    linear-gradient(0deg, #231a16a8, transparent 42%);
   pointer-events: none;
 }
 
@@ -84,7 +84,7 @@
   min-height: 48px;
   padding: 12px 18px;
   background: var(--entertainment-gold);
-  color: #171f35;
+  color: var(--navy);
   font-size: 13px;
 }
 
@@ -456,8 +456,8 @@
   }
 
   .entertainment-hero::after {
-    background: linear-gradient(90deg, #10162bdc, #10162b65),
-      linear-gradient(0deg, #10162bcb, #10162b30 80%);
+    background: linear-gradient(90deg, #231a16dc, #231a1665),
+      linear-gradient(0deg, #231a16cb, #231a1630 80%);
   }
 
   .entertainment-hero h1 {

@@ -459,7 +459,7 @@ export default function Home() {
             <span>
               <b>Opening hours</b>
               <small>
-                {mall.openingHours || 'Timings to be confirmed'}
+                {mall.tentativeHours.timing} · {mall.tentativeHours.disclaimer}
               </small>
             </span>
           </div>
@@ -467,8 +467,12 @@ export default function Home() {
           <div>
             <CalendarDays />
             <span>
-              <b>What's on</b>
-              <small>Events and activities coming soon</small>
+              <b>Enquiries</b>
+              <small>
+                <a href={mall.inquiries.general.phoneHref}>{mall.inquiries.general.phone}</a>
+                {' · '}
+                <a href={mall.inquiries.general.emailHref}>{mall.inquiries.general.email}</a>
+              </small>
             </span>
           </div>
 

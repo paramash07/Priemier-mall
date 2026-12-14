@@ -67,11 +67,11 @@ const content = {
   contact: {
     eyebrow: 'Contact',
     title: 'Get in touch.',
-    text: 'For directions and visitor information, see the Visitor Guide. Contact details are to be confirmed.',
+    text: 'Reach the Kumbakonam Premier Mall team for general or leasing enquiries, or view the Visitor Guide for directions and hours.',
     cards: [
-      ['General enquiries', 'Phone and email details are to be confirmed.', 'phone'],
-      ['Leasing & partnerships', 'Leasing contact details are to be confirmed.', 'business'],
-      ['Feedback', 'Feedback contact details are to be confirmed.', 'message']
+      [mall.inquiries.general.title, `${mall.inquiries.general.phone} · ${mall.inquiries.general.email}`, 'phone'],
+      [mall.inquiries.leasing.title, `${mall.inquiries.leasing.phone} · ${mall.inquiries.leasing.email}`, 'business'],
+      ['Opening hours', `${mall.tentativeHours.timing} — ${mall.tentativeHours.disclaimer}`, 'hours']
     ]
   }
 }

@@ -29,15 +29,6 @@ export default function Header() {
 
   return (
     <header className="site-header">
-
-      <div className="topline">
-        <span>Kumbakonam, Tamil Nadu</span>
-
-        <a href={mall.mapUrl} target="_blank" rel="noreferrer">
-          Find us in Kumbakonam <ArrowUpRight size={13} />
-        </a>
-      </div>
-
       <div className="nav-wrap container" onKeyDown={handleMenuKeyDown}>
 
         <Link

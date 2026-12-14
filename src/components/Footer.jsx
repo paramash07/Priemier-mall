@@ -1,20 +1,27 @@
-
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
-  MapPin,
   Clock,
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
   Phone
 } from 'lucide-react'
 
 import { mall } from '../config/mall'
 
+const socialIcons = {
+  Facebook,
+  Instagram
+}
+
 export default function Footer() {
+  const contact = mall.inquiries.general
+
   return (
     <footer className="footer">
-
       <div className="container footer-main">
-
         {/* Mall branding */}
         <div className="footer-brand">
           <Link to="/" className="footer-brand-name">
@@ -25,6 +32,24 @@ export default function Footer() {
           <p>
             Shopping, dining and entertainment in Kumbakonam.
           </p>
+
+          <div className="footer-social" aria-label="Social media">
+            {mall.social.map(account => {
+              const Icon = socialIcons[account.name]
+              return (
+                <a
+                  key={account.name}
+                  href={account.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={account.name}
+                >
+                  {Icon && <Icon size={16} aria-hidden="true" />}
+                  <span>{account.name}</span>
+                </a>
+              )
+            })}
+          </div>
         </div>
 
         {/* Explore */}
@@ -33,7 +58,7 @@ export default function Footer() {
           <Link to="/stores">Stores</Link>
           <Link to="/dining">Dining</Link>
           <Link to="/experiences">Experiences</Link>
-          <Link to="/offers">Offers & events</Link>
+          <Link to="/offers">Offers &amp; events</Link>
         </div>
 
         {/* Visitor links */}
@@ -50,48 +75,44 @@ export default function Footer() {
           <h2>Visitor information</h2>
 
           <p>
-            <MapPin size={17} />
+            <MapPin size={16} aria-hidden="true" />
             <span>{mall.address}</span>
           </p>
 
           <p>
-            <Clock size={17} />
-            <span>
-              {mall.openingHours || 'Opening hours to be confirmed'}
-            </span>
+            <Phone size={16} aria-hidden="true" />
+            <a href={contact.phoneHref}>{contact.phone}</a>
           </p>
 
-          {mall.phone ? (
-            <p>
-              <Phone size={17} />
-              <a href={`tel:${mall.phone}`}>{mall.phone}</a>
-            </p>
-          ) : (
-            <p>
-              <Phone size={17} />
-              <span>Contact number to be confirmed</span>
-            </p>
-          )}
+          <p>
+            <Mail size={16} aria-hidden="true" />
+            <a href={contact.emailHref}>{contact.email}</a>
+          </p>
+
+          <p className="footer-hours">
+            <Clock size={16} aria-hidden="true" />
+            <span>
+              <strong>{mall.tentativeHours.timing}</strong>
+              <small>{mall.tentativeHours.disclaimer}</small>
+            </span>
+          </p>
 
           <a
             className="footer-map-link"
             href={mall.mapUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
-            Get Directions <ArrowUpRight size={15} />
+            Get Directions <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
-
       </div>
 
       <div className="container footer-bottom">
         <span>
           © {new Date().getFullYear()} {mall.name}. All rights reserved.
         </span>
-
       </div>
-
     </footer>
   )
 }
