@@ -9,13 +9,13 @@
 .offers-hero {
   background: var(--navy);
   color: #fff;
-  padding-block: clamp(28px, 4vw, 52px);
+  padding-block: var(--hero-space);
 }
 
 .offers-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(20px, 3.5vw, 44px);
+  gap: var(--hero-gap);
   align-items: center;
 }
 
@@ -26,7 +26,7 @@
 .offers-hero h1 {
   font: 400 clamp(36px, 4.6vw, 56px)/1.04 var(--display-font);
   letter-spacing: -.042em;
-  margin: 10px 0 12px;
+  margin: 8px 0 10px;
 }
 
 .offers-hero-lead {
@@ -41,7 +41,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .offers-btn-gold {
@@ -66,7 +66,7 @@
   border: 1px solid #ffffff22;
   border-left: 3px solid var(--gold);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: var(--card-space);
 }
 
 .offers-panel-header {
@@ -117,8 +117,8 @@
 .offers-empty-card {
   display: flex;
   align-items: center;
-  gap: 18px 24px;
-  padding: clamp(20px, 2.8vw, 28px);
+  gap: 12px 18px;
+  padding: var(--card-space);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius);
@@ -169,13 +169,13 @@
 .offers-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--grid-gap);
 }
 
 .offers-card {
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  padding: var(--card-space);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
@@ -246,13 +246,13 @@
 .offers-discover-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--grid-gap);
 }
 
 .offers-discover-card {
   display: flex;
   flex-direction: column;
-  padding: 18px;
+  padding: var(--card-space);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
@@ -304,18 +304,25 @@
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 730px) {
   .offers-hero-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .offers-empty-card {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 
 @media (max-width: 650px) {
+  .offers-empty-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 12px;
+  }
+
+  .offers-empty-card > a {
+    grid-column: 2;
+    justify-self: start;
+  }
+
   .offers-grid,
   .offers-discover-grid {
     grid-template-columns: minmax(0, 1fr);

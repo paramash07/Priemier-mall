@@ -9,13 +9,13 @@
 .vg-hero {
   background: var(--navy);
   color: #fff;
-  padding-block: clamp(32px, 4.4vw, 60px);
+  padding-block: var(--hero-space);
 }
 
 .vg-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(20px, 3.5vw, 44px);
+  gap: var(--hero-gap);
   align-items: center;
 }
 
@@ -26,7 +26,7 @@
 .vg-hero h1 {
   font: 400 clamp(40px, 5.2vw, 68px)/1.02 var(--display-font);
   letter-spacing: -.045em;
-  margin: 10px 0 14px;
+  margin: 8px 0 10px;
 }
 
 .vg-hero-lead {
@@ -41,7 +41,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 16px;
 }
 
 .vg-btn-gold {
@@ -65,14 +65,14 @@
   background: var(--navy-soft);
   border: 1px solid #ffffff22;
   border-radius: var(--radius);
-  padding: 20px;
+  padding: var(--card-space);
 }
 
 .vg-glance-header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 14px;
+  padding-bottom: 10px;
   border-bottom: 1px solid #ffffff1c;
 }
 
@@ -101,10 +101,10 @@
 
 .vg-glance-list {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   display: grid;
-  gap: 11px;
+  gap: 8px;
 }
 
 .vg-glance-list li {
@@ -130,7 +130,7 @@
 .vg-contact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--grid-gap);
 }
 
 .vg-card {
@@ -139,7 +139,7 @@
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: clamp(18px, 2.4vw, 24px);
+  padding: var(--card-space);
   box-shadow: var(--vg-card-shadow);
   transition: border-color .2s ease, box-shadow .2s ease;
 }
@@ -154,7 +154,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .vg-icon-badge {
@@ -287,8 +287,8 @@
 }
 
 .vg-social-strip {
-  margin-top: 16px;
-  padding: 18px 22px;
+  margin-top: var(--grid-gap);
+  padding: var(--card-space);
   background: var(--navy);
   color: #fff;
   border-radius: var(--radius);
@@ -398,21 +398,20 @@
    RESPONSIVE
 ========================================= */
 
-@media (max-width: 820px) {
-  .vg-hero-grid,
-  .vg-primary-grid,
-  .vg-contact-grid {
+@media (max-width: 730px) {
+  .vg-hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 650px) {
-  .vg-hero-actions .btn {
-    flex: 1 1 auto;
+  .vg-primary-grid,
+  .vg-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .vg-social-strip {
-    padding: 16px;
+  .vg-hero-actions .btn {
+    flex: 1 1 auto;
   }
 
   .vg-social-actions {
