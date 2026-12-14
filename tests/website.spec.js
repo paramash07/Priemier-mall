@@ -283,3 +283,54 @@ test('Navigation – desktop or mobile menu, header/footer routes, back and forw
   await expect(directions).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\//)
   await follow(page, footer.locator('.footer-brand-name'), '/')
 })
+
+test('Visitor Guide – hero, location, contacts, social, parking, hours, layout notice, FAQs and responsive audit', async ({ page, audit }, testInfo) => {
+  const main = await openPage(page, '/visitor-guide', 'Plan Your Visit')
+  await page.evaluate(() => document.fonts.ready.then(() => true))
+
+  const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Kumbakonam+Premier+Mall'
+  const directionLinks = main.getByRole('link', { name: /Get Directions/ })
+  await expect(directionLinks).toHaveCount(2)
+  for (const link of await directionLinks.all()) {
+    await expect(link).toHaveAttribute('href', mapUrl)
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', /noopener/)
+  }
+
+  await expect(main.getByRole('link', { name: 'Contact Us' })).toHaveAttribute('href', '#contact-inquiries')
+  await expect(main.getByText('1/98, Sowdambika Nagar Road,', { exact: true })).toBeVisible()
+  await expect(main.getByText('Approximately 11:00 AM – 10:00 PM', { exact: true })).toBeVisible()
+  await expect(main.getByText('Timings are indicative and subject to confirmation by mall management.')).toBeVisible()
+  await expect(main.getByRole('heading', { name: 'Convenient Parking' })).toBeVisible()
+  await expect(main.getByText('Mall directory and floor layout details will be updated soon.', { exact: true })).toBeVisible()
+
+  await expect(main.getByRole('heading', { name: 'General Inquiries' })).toBeVisible()
+  await expect(main.getByRole('heading', { name: 'Leasing Inquiries' })).toBeVisible()
+  await expect(main.locator('a[href="tel:+911234567890"]')).toHaveCount(2)
+  await expect(main.locator('a[href="mailto:info@mallpremier.com"]')).toHaveCount(2)
+
+  for (const [name, url] of [['Facebook', 'https://facebook.com/premiermall'], ['Instagram', 'https://instagram.com/premiermall']]) {
+    const link = main.getByRole('link', { name })
+    await expect(link).toHaveAttribute('href', url)
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', /noopener/)
+  }
+
+  const firstFaq = main.locator('.vg-faq-item').first()
+  await firstFaq.locator('summary').click()
+  await expect(firstFaq).toHaveAttribute('open', '')
+
+  const broken = await auditImages(page, audit)
+  const layout = await auditLayout(page, audit, 'src/pages/VisitorGuide.jsx:1')
+  const accessibility = await auditAccessibility(page, audit, 'src/pages/VisitorGuide.jsx:1')
+
+  const device = { 'desktop-1440': 'desktop', 'mobile-390': 'mobile' }[testInfo.project.name]
+  if (device) {
+    const path = join(testInfo.config.metadata.qaOutput, 'screenshots', `visitor-guide-${device}.png`)
+    await page.screenshot({ path, fullPage: true, animations: 'disabled' })
+  }
+
+  expect.soft(broken, 'All Visitor Guide images decode').toEqual([])
+  expect.soft(layout, 'No horizontal overflow, clipping, or overlap on Visitor Guide').toEqual([])
+  expect.soft(accessibility, 'Visitor Guide meets basic accessibility checks').toEqual([])
+})

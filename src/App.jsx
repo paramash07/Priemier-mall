@@ -8,6 +8,7 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import Directory from './pages/Directory'
 import Entertainment from './pages/Entertainment'
+import VisitorGuide from './pages/VisitorGuide'
 import InfoPage from './pages/InfoPage'
 
 function ScrollToTop() {
@@ -43,7 +44,7 @@ export default function App() {
         <Route path="/dining" element={<Directory key="dining" diningOnly />} />
         <Route path="/experiences" element={<Entertainment />} />
         <Route path="/offers" element={<InfoPage type="offers" />} />
-        <Route path="/visitor-guide" element={<InfoPage type="visitor-guide" />} />
+        <Route path="/visitor-guide" element={<VisitorGuide />} />
         <Route path="/mall-map" element={<InfoPage type="mall-map" />} />
         <Route path="/about" element={<InfoPage type="about" />} />
         <Route path="/contact" element={<InfoPage type="contact" />} />
