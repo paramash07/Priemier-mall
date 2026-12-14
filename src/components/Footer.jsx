@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
   Clock,
-  Facebook,
   Instagram,
   Mail,
   MapPin,
@@ -12,7 +11,6 @@ import {
 import { mall } from '../config/mall'
 
 const socialIcons = {
-  Facebook,
   Instagram
 }
 

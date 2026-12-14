@@ -44,14 +44,9 @@ export const mall = {
 
   social: [
     {
-      name: "Facebook",
-      handle: "facebook.com/premiermall",
-      url: "https://facebook.com/premiermall"
-    },
-    {
       name: "Instagram",
-      handle: "instagram.com/premiermall",
-      url: "https://instagram.com/premiermall"
+      handle: "@kumbakonampremiermall",
+      url: "https://www.instagram.com/kumbakonampremiermall/?hl=en"
     }
   ],
 

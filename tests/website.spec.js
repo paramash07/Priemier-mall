@@ -291,6 +291,8 @@ test('Navigation – desktop or mobile menu, header/footer routes, back and forw
   await expect(footer.locator('a[href="mailto:info@mallpremier.com"]')).toBeVisible()
   await expect(footer.getByText('Approximately 11:00 AM – 10:00 PM')).toBeVisible()
   await expect(footer.getByText('Timings are indicative and subject to confirmation.')).toBeVisible()
+  await expect(footer.getByRole('link', { name: 'Instagram' })).toHaveAttribute('href', 'https://www.instagram.com/kumbakonampremiermall/?hl=en')
+  await expect(footer.locator('a[href*="facebook"]')).toHaveCount(0)
   await expect(page.locator('.topline')).toHaveCount(0)
   await follow(page, footer.locator('.footer-brand-name'), '/')
 })
@@ -320,12 +322,11 @@ test('Visitor Guide – hero, location, contacts, social, parking, hours, layout
   await expect(main.locator('a[href="tel:+911234567890"]')).toHaveCount(2)
   await expect(main.locator('a[href="mailto:info@mallpremier.com"]')).toHaveCount(2)
 
-  for (const [name, url] of [['Facebook', 'https://facebook.com/premiermall'], ['Instagram', 'https://instagram.com/premiermall']]) {
-    const link = main.getByRole('link', { name })
-    await expect(link).toHaveAttribute('href', url)
-    await expect(link).toHaveAttribute('target', '_blank')
-    await expect(link).toHaveAttribute('rel', /noopener/)
-  }
+  const instagram = main.getByRole('link', { name: 'Instagram' })
+  await expect(instagram).toHaveAttribute('href', 'https://www.instagram.com/kumbakonampremiermall/?hl=en')
+  await expect(instagram).toHaveAttribute('target', '_blank')
+  await expect(instagram).toHaveAttribute('rel', /noopener/)
+  await expect(main.locator('a[href*="facebook"]')).toHaveCount(0)
 
   const firstFaq = main.locator('.vg-faq-item').first()
   await firstFaq.locator('summary').click()

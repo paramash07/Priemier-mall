@@ -6,7 +6,6 @@ import {
   CircleParking,
   Clock3,
   Compass,
-  Facebook,
   Instagram,
   Mail,
   Map,
@@ -20,7 +19,6 @@ import SectionHeading from '../components/SectionHeading'
 import './VisitorGuide.css'
 
 const socialIcons = {
-  Facebook,
   Instagram
 }
 
